@@ -4,960 +4,644 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LawPocket 口袋法務｜一人公司的 AI 隨身法務部</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-  <!-- Google Fonts: Noto Sans TC & Inter -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- 樣式已預先打包在本檔內（Tailwind v3），沒有網路也能正常顯示 -->
+  <style id="tailwind-build">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.-left-\[9px\]{left:-9px}.bottom-0{bottom:0}.bottom-16{bottom:4rem}.right-6{right:1.5rem}.top-0{top:0}.top-1{top:.25rem}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-ml-5{margin-left:-1.25rem}.mb-0{margin-bottom:0}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-4{margin-bottom:1rem}.ml-2{margin-left:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-11{height:2.75rem}.h-16{height:4rem}.h-24{height:6rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[620px\]{max-height:620px}.min-h-screen{min-height:100vh}.\!w-auto{width:auto!important}.w-11{width:2.75rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.list-disc{list-style-type:disc}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-r-xl{border-top-right-radius:.75rem;border-bottom-right-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.\!border-orange-200{--tw-border-opacity:1!important;border-color:rgb(254 215 170/var(--tw-border-opacity,1))!important}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.\!bg-orange-50{--tw-bg-opacity:1!important;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))!important}.bg-\[\#1E3A8A\]{--tw-bg-opacity:1;background-color:rgb(30 58 138/var(--tw-bg-opacity,1))}.bg-\[\#C2410C\]{--tw-bg-opacity:1;background-color:rgb(194 65 12/var(--tw-bg-opacity,1))}.bg-\[\#F59E0B\]{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.\!px-2{padding-left:.5rem!important;padding-right:.5rem!important}.\!px-2\.5{padding-left:.625rem!important;padding-right:.625rem!important}.\!px-3{padding-left:.75rem!important;padding-right:.75rem!important}.\!py-1{padding-top:.25rem!important;padding-bottom:.25rem!important}.\!py-1\.5{padding-top:.375rem!important;padding-bottom:.375rem!important}.\!py-2{padding-top:.5rem!important;padding-bottom:.5rem!important}.\!py-2\.5{padding-top:.625rem!important;padding-bottom:.625rem!important}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1{padding-bottom:.25rem}.pb-24{padding-bottom:6rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pl-6{padding-left:1.5rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.\!text-xs{font-size:.75rem!important;line-height:1rem!important}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.text-\[\#1E3A8A\]{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-\[\#C2410C\]{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-\[\#F59E0B\]{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254/var(--tw-text-opacity,1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.outline{outline-style:solid}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-\[\#1E3A8A\]{--tw-ring-opacity:1;--tw-ring-color:rgb(30 58 138/var(--tw-ring-opacity,1))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:border-\[\#1E3A8A\]:hover{--tw-border-opacity:1;border-color:rgb(30 58 138/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:640px){.sm\:hidden{display:none}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width:768px){.md\:fixed{position:fixed}.md\:inset-y-0{top:0;bottom:0}.md\:bottom-6{bottom:1.5rem}.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-60{width:15rem}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:flex-col{flex-direction:column}.md\:pb-8{padding-bottom:2rem}.md\:pl-60{padding-left:15rem}}@media (min-width:1024px){.lg\:sticky{position:sticky}.lg\:top-6{top:1.5rem}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
   <style>
+    /* 色彩只用三組：藍（主色）、橘（強調／警示）、白與灰（底色） */
+    :root {
+      --blue: #1E3A8A;
+      --blue-soft: #EFF6FF;
+      --orange: #F59E0B;
+      --orange-deep: #C2410C;
+    }
     body {
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background-color: #F8FAFC;
       color: #0F172A;
     }
-    /* 個資遮罩標籤樣式 */
+    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; border-radius: .75rem; font-weight: 700; font-size: .8125rem; padding: .5rem 1rem; transition: background-color .15s; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1E40AF; }
+    .btn-accent { background: var(--orange); color: #0F172A; }
+    .btn-accent:hover { background: #FBBF24; }
+    .btn-ghost { background: #fff; color: #334155; border: 1px solid #CBD5E1; font-weight: 600; }
+    .btn-ghost:hover { background: #F1F5F9; }
+    .input { width: 100%; border: 1px solid #CBD5E1; border-radius: .75rem; padding: .5rem .875rem; font-size: .875rem; background: #fff; }
+    .input:focus { outline: none; border-color: var(--blue); }
+    .label { display: block; font-size: .75rem; font-weight: 700; color: #334155; margin-bottom: .375rem; }
+    .seg { padding: .375rem .75rem; border-radius: .5rem; font-size: .75rem; font-weight: 600; color: #475569; }
+    .seg-active { background: var(--blue-soft); color: var(--blue); }
+    /* 收合區塊 */
+    details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .375rem; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::before { content: '▸'; color: #94A3B8; font-size: .75rem; transition: transform .15s; }
+    details[open] > summary::before { transform: rotate(90deg); }
+    /* 個資遮罩標籤 */
     .mask-tag {
-      display: inline-block;
-      background-color: #E2E8F0;
-      color: #334155;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85em;
-      font-weight: 600;
-      border: 1px dashed #94A3B8;
-      margin: 0 2px;
+      display: inline-block; background: #E2E8F0; color: #334155; padding: 0 6px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em; font-weight: 600;
+      border: 1px dashed #94A3B8; margin: 0 2px;
     }
-    /* 風險條款螢光底色標註 */
-    .clause-highlight-high {
-      background-color: #FEF2F2;
-      border-left: 4px solid #DC2626;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .clause-highlight-high:hover, .clause-highlight-high.active {
-      background-color: #FEE2E2;
-      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.12);
-    }
-    .clause-highlight-mid {
-      background-color: #FFF7ED;
-      border-left: 4px solid #EA580C;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .clause-highlight-mid:hover, .clause-highlight-mid.active {
-      background-color: #FFEDD5;
-      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.12);
-    }
-    .clause-highlight-low {
-      background-color: #F0FDF4;
-      border-left: 4px solid #16A34A;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .clause-highlight-low:hover, .clause-highlight-low.active {
-      background-color: #DCFCE7;
-      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.12);
-    }
-    .clause-highlight-unknown {
-      background-color: #F8FAFC;
-      border-left: 4px solid #94A3B8;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .clause-highlight-unknown:hover, .clause-highlight-unknown.active {
-      background-color: #F1F5F9;
-    }
-    /* 拖曳上傳區啟用狀態 */
-    .dropzone-active {
-      border-color: #1E3A8A !important;
-      background-color: #EFF6FF !important;
-      transform: scale(1.005);
-    }
-    /* 自訂捲軸 */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-    /* 列印時僅保留合約草案 */
+    /* 風險等級：高＝深橘、中＝橘、低＝藍、無法判斷＝灰 */
+    .clause-highlight-high, .clause-highlight-mid, .clause-highlight-low, .clause-highlight-unknown { cursor: pointer; transition: background-color .15s; }
+    .clause-highlight-high { background: #FFF7ED; border-left: 4px solid var(--orange-deep); }
+    .clause-highlight-mid { background: #FFFBEB; border-left: 4px solid var(--orange); }
+    .clause-highlight-low { background: var(--blue-soft); border-left: 4px solid #60A5FA; }
+    .clause-highlight-unknown { background: #F8FAFC; border-left: 4px solid #CBD5E1; }
+    .clause-highlight-high.active, .clause-highlight-high:hover { background: #FFEDD5; }
+    .clause-highlight-mid.active, .clause-highlight-mid:hover { background: #FEF3C7; }
+    .clause-highlight-low.active, .clause-highlight-low:hover { background: #DBEAFE; }
+    .clause-highlight-unknown.active, .clause-highlight-unknown:hover { background: #F1F5F9; }
+    .dropzone-active { border-color: var(--blue) !important; background-color: var(--blue-soft) !important; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #generated-contract-output, #generated-contract-output * {
-        visibility: visible;
-      }
-      #generated-contract-output {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        padding: 24px;
-        background: white;
-      }
+      body * { visibility: hidden; }
+      #generated-contract-output, #generated-contract-output * { visibility: visible; }
+      #generated-contract-output { position: fixed; left: 0; top: 0; width: 100%; padding: 24px; background: white; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row antialiased selection:bg-blue-100 selection:text-[#1E3A8A]">
+<body class="min-h-screen flex flex-col md:flex-row antialiased">
 
-  <!-- ==================== 桌面版左側固定導覽列 ==================== -->
-  <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-[#1E3A8A] text-white shadow-xl z-30">
-    <!-- Brand Header -->
-    <div class="p-6 border-b border-blue-800/70">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
-        <div class="w-10 h-10 rounded-xl bg-[#F59E0B] text-[#1E3A8A] flex items-center justify-center font-bold shadow-md">
-          <i data-lucide="scale" class="w-6 h-6"></i>
-        </div>
-        <div>
-          <h1 class="font-bold text-lg tracking-wide leading-tight">LawPocket</h1>
-          <p class="text-xs text-blue-200">口袋法務｜AI隨身法務部</p>
-        </div>
-      </div>
+  <!-- ==================== 桌面版側欄 ==================== -->
+  <aside class="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 bg-[#1E3A8A] text-white z-30">
+    <div class="p-5 border-b border-white/10">
+      <button type="button" class="flex items-center gap-3 text-left" onclick="switchTab('dashboard')">
+        <span class="w-9 h-9 rounded-xl bg-[#F59E0B] text-[#1E3A8A] flex items-center justify-center">
+          <i data-lucide="scale" class="w-5 h-5"></i>
+        </span>
+        <span>
+          <span class="block font-bold text-lg leading-tight">LawPocket</span>
+          <span class="block text-xs text-blue-200">口袋法務</span>
+        </span>
+      </button>
     </div>
 
-    <!-- Navigation Links -->
-    <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-      <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium bg-blue-800/90 text-white shadow-sm transition">
-        <i data-lucide="layout-dashboard" class="w-5 h-5 text-[#F59E0B]"></i>
-        <span>總覽與情境分流</span>
+    <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto text-sm">
+      <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium bg-white/15 text-white">
+        <i data-lucide="home" class="w-4 h-4"></i><span>首頁</span>
       </button>
-      <button type="button" onclick="switchTab('audit')" id="nav-audit" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/50 transition">
-        <i data-lucide="file-search" class="w-5 h-5 text-[#F59E0B]"></i>
-        <span>合約風險健檢</span>
+      <button type="button" onclick="switchTab('audit')" id="nav-audit" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-blue-100 hover:bg-white/10">
+        <i data-lucide="file-search" class="w-4 h-4"></i><span>合約健檢</span>
       </button>
-      <button type="button" onclick="switchTab('generator')" id="nav-generator" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/50 transition">
-        <i data-lucide="file-signature" class="w-5 h-5 text-[#F59E0B]"></i>
-        <span>合約範本產生</span>
+      <button type="button" onclick="switchTab('generator')" id="nav-generator" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-blue-100 hover:bg-white/10">
+        <i data-lucide="file-signature" class="w-4 h-4"></i><span>合約範本</span>
       </button>
-      <button type="button" onclick="switchTab('dispute')" id="nav-dispute" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/50 transition">
-        <i data-lucide="compass" class="w-5 h-5 text-[#F59E0B]"></i>
-        <span>糾紛處理導航</span>
+      <button type="button" onclick="switchTab('dispute')" id="nav-dispute" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-blue-100 hover:bg-white/10">
+        <i data-lucide="compass" class="w-4 h-4"></i><span>糾紛導航</span>
       </button>
-      <button type="button" onclick="switchTab('startup')" id="nav-startup" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/50 transition">
-        <i data-lucide="sparkles" class="w-5 h-5 text-[#F59E0B]"></i>
-        <span>女性與一人創業包</span>
-      </button>
-      <button type="button" onclick="openAISettings()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-blue-100 hover:bg-blue-800/50 transition">
-        <i data-lucide="settings" class="w-5 h-5 text-[#F59E0B]"></i>
-        <span>AI 設定</span>
+      <button type="button" onclick="switchTab('startup')" id="nav-startup" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-blue-100 hover:bg-white/10">
+        <i data-lucide="briefcase" class="w-4 h-4"></i><span>創業準備</span>
       </button>
     </nav>
 
-    <!-- Privacy & Human Escalation Card -->
-    <div class="p-4 m-4 rounded-xl bg-blue-950/70 border border-blue-700/60 text-xs space-y-2.5">
-      <div class="flex items-center gap-2 text-emerald-300 font-semibold">
-        <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
-        <span>隱私優先保護引擎</span>
-      </div>
-      <p class="text-blue-200 leading-relaxed">個資自動遮罩、本站不儲存上傳檔案。AI 模式會把內容送至 Gemini 處理，示範時請使用範例資料。</p>
-      <button type="button" onclick="openReferralModal()" class="w-full py-2.5 px-3 rounded-lg bg-[#F59E0B] hover:bg-amber-400 text-slate-900 font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
-        <i data-lucide="life-buoy" class="w-4 h-4"></i>
-        <span>真人法扶 / 律師轉介</span>
+    <div class="p-4 space-y-2 border-t border-white/10">
+      <button type="button" onclick="openAISettings()" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-blue-100 hover:bg-white/10">
+        <i data-lucide="settings" class="w-4 h-4"></i><span>AI 設定</span>
+      </button>
+      <button type="button" onclick="openReferralModal()" class="btn btn-accent w-full">
+        <i data-lucide="life-buoy" class="w-4 h-4"></i>找真人協助
       </button>
     </div>
   </aside>
 
-  <!-- ==================== 手機版頂部標頭 ==================== -->
-  <header class="md:hidden bg-[#1E3A8A] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md">
-    <div class="flex items-center gap-2.5" onclick="switchTab('dashboard')">
-      <div class="w-8 h-8 rounded-lg bg-[#F59E0B] text-[#1E3A8A] flex items-center justify-center font-bold">
-        <i data-lucide="scale" class="w-5 h-5"></i>
-      </div>
-      <div>
-        <span class="font-bold text-base block leading-none">LawPocket 口袋法務</span>
-        <span class="text-[10px] text-blue-200">一人公司的 AI 隨身法務部</span>
-      </div>
-    </div>
+  <!-- ==================== 手機版頂部 ==================== -->
+  <header class="md:hidden bg-[#1E3A8A] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+    <button type="button" class="flex items-center gap-2" onclick="switchTab('dashboard')">
+      <span class="w-8 h-8 rounded-lg bg-[#F59E0B] text-[#1E3A8A] flex items-center justify-center"><i data-lucide="scale" class="w-4 h-4"></i></span>
+      <span class="font-bold">LawPocket 口袋法務</span>
+    </button>
     <div class="flex items-center gap-1.5">
-      <button type="button" onclick="openAISettings()" class="text-xs bg-white/15 text-white font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" aria-label="AI 設定">
-        <i data-lucide="settings" class="w-3.5 h-3.5"></i> AI
+      <button type="button" onclick="openAISettings()" class="text-xs bg-white/15 font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" aria-label="AI 設定">
+        <i data-lucide="settings" class="w-3.5 h-3.5"></i>AI
       </button>
-      <button type="button" onclick="openReferralModal()" class="text-xs bg-[#F59E0B] text-slate-900 font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm">
-        <i data-lucide="life-buoy" class="w-3.5 h-3.5"></i> 專業轉介
+      <button type="button" onclick="openReferralModal()" class="text-xs bg-[#F59E0B] text-slate-900 font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+        <i data-lucide="life-buoy" class="w-3.5 h-3.5"></i>真人協助
       </button>
     </div>
   </header>
 
-  <!-- ==================== 主內容區塊 ==================== -->
-  <main class="flex-1 md:pl-64 pb-24 md:pb-8 flex flex-col min-h-screen">
-    <!-- 頂部系統信任狀態列 -->
-    <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-[#1E3A8A] font-medium border border-blue-100">
-          <i data-lucide="database" class="w-3.5 h-3.5"></i> RAG 知識庫：法條（取自全國法規資料庫）+ 創作者條款風險庫｜判決摘要建置中
-        </span>
-        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-100">
-          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 法條出處驗證：引用條號須存在於檢索資料
-        </span>
-      </div>
-      <button type="button" id="ai-status-badge" onclick="openAISettings()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-300">範例模式</button>
+  <!-- ==================== 主內容 ==================== -->
+  <main class="flex-1 md:pl-60 pb-24 md:pb-8 flex flex-col min-h-screen">
+    <!-- 頂部：只顯示 AI 狀態 -->
+    <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5 flex items-center justify-end text-xs">
+      <button type="button" id="ai-status-badge" onclick="openAISettings()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold border">範例模式</button>
     </div>
 
-    <!-- 複雜度分流：偵測到高金額、涉訟、跨國或刑事時自動顯示 -->
-    <div id="escalation-banner" class="hidden bg-amber-50 border-b border-amber-300 px-4 sm:px-6 py-3">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-start gap-2.5 text-sm text-amber-950">
-          <i data-lucide="alert-triangle" class="w-5 h-5 text-[#EA580C] shrink-0 mt-0.5"></i>
+    <!-- 轉介提醒：偵測到高金額、涉訟、跨國或刑事時自動顯示 -->
+    <div id="escalation-banner" class="hidden bg-orange-50 border-b border-orange-200 px-4 sm:px-6 py-3">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-2.5 text-sm text-slate-800">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-[#C2410C] shrink-0 mt-0.5"></i>
           <div>
-            <strong>這個案件可能超出 AI 輔助的範圍，建議尋求真人專業協助。</strong>
-            <div class="text-xs text-amber-800 mt-0.5" id="escalation-reason"></div>
+            <strong>建議找真人專業協助</strong>
+            <div class="text-xs text-slate-600 mt-0.5" id="escalation-reason"></div>
           </div>
         </div>
         <div class="flex gap-2 shrink-0">
-          <button type="button" onclick="openReferralModal()" class="px-3.5 py-1.5 rounded-lg bg-[#F59E0B] hover:bg-amber-400 text-slate-900 text-xs font-bold transition">查看法扶／調解／律師資源</button>
-          <button type="button" onclick="document.getElementById('escalation-banner').classList.add('hidden')" class="px-2.5 py-1.5 rounded-lg text-xs text-amber-800 hover:bg-amber-100 transition">關閉</button>
+          <button type="button" onclick="openReferralModal()" class="btn btn-accent !py-1.5 !text-xs">查看資源</button>
+          <button type="button" onclick="document.getElementById('escalation-banner').classList.add('hidden')" class="btn btn-ghost !py-1.5 !text-xs">關閉</button>
         </div>
       </div>
     </div>
 
-    <!-- 內容容器 -->
-    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
+    <!-- 分流結果：從首頁「一句話描述問題」跳過來時顯示 -->
+    <div id="intent-banner" class="hidden bg-blue-50 border-b border-blue-100 px-4 sm:px-6 py-2.5">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-3 text-sm text-[#1E3A8A]">
+        <div class="flex items-start gap-2">
+          <i data-lucide="git-branch" class="w-4 h-4 shrink-0 mt-0.5"></i>
+          <span id="intent-banner-text"></span>
+        </div>
+        <button type="button" onclick="document.getElementById('intent-banner').classList.add('hidden')" class="text-xs text-slate-500 hover:text-slate-800 shrink-0">關閉</button>
+      </div>
+    </div>
 
-      <!-- ============================================================== -->
-      <!-- 模組一：首頁與情境意圖分流 (Dashboard & Intent Routing)         -->
-      <!-- ============================================================== -->
-      <section id="tab-dashboard" class="tab-content space-y-8">
-        <!-- 頂部歡迎區 -->
-        <div class="bg-gradient-to-br from-[#1E3A8A] via-blue-800 to-indigo-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
-          <div class="relative z-10 max-w-2xl space-y-3.5">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-semibold border border-amber-400/30">
-              <i data-lucide="shield" class="w-3.5 h-3.5"></i> 專為創作者、自由工作者與女性微型創業者打造
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-bold leading-snug tracking-tight">
-              你的隨身法務，簽約前、合作中、糾紛時都在
-            </h2>
-            <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
-              企業有法務部門，一人公司有 LawPocket。看不懂業配合約陷阱？只靠 LINE 談案子怕被拖欠款項？上傳文件與對話截圖，3 分鐘內取得白話風險解析、法條出處與溫和協商話術。
-            </p>
-            <div class="pt-2 flex flex-wrap gap-3">
-              <button type="button" onclick="switchTab('audit')" class="px-5 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-slate-900 font-bold text-sm shadow-md transition flex items-center gap-2">
-                <i data-lucide="upload-cloud" class="w-4 h-4"></i> 立即上傳合約健檢
-              </button>
-              <button type="button" onclick="switchTab('dispute')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-medium text-sm border border-white/25 transition flex items-center gap-2">
-                <i data-lucide="image-plus" class="w-4 h-4"></i> 上傳對話截圖整理證據
-              </button>
-            </div>
+    <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
+
+      <!-- ============================== 首頁 ============================== -->
+      <section id="tab-dashboard" class="tab-content space-y-6">
+        <div class="rounded-2xl bg-[#1E3A8A] text-white p-6 sm:p-8">
+          <h2 class="text-2xl sm:text-3xl font-bold leading-snug">簽約前、合作中、糾紛時<br class="sm:hidden">都有隨身法務</h2>
+          <p class="text-blue-100 text-sm sm:text-base mt-2">給創作者、自由工作者與一人公司的 AI 法務助理。</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <button type="button" onclick="switchTab('audit')" class="btn btn-accent"><i data-lucide="file-search" class="w-4 h-4"></i>檢查合約</button>
+            <button type="button" onclick="switchTab('dispute')" class="btn bg-white/15 text-white hover:bg-white/25"><i data-lucide="compass" class="w-4 h-4"></i>處理糾紛</button>
           </div>
-          <i data-lucide="scale" class="w-52 h-52 text-white/5 absolute -right-6 -bottom-6 pointer-events-none"></i>
         </div>
 
-        <!-- 一句話描述問題：AI 意圖分流 -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
-          <div class="flex items-center gap-2">
-            <i data-lucide="message-square-text" class="w-5 h-5 text-[#1E3A8A]"></i>
-            <h3 class="text-base font-bold text-slate-900">用一句話描述你遇到的問題，AI 幫你找到對的功能</h3>
-          </div>
+        <div class="card p-5 space-y-3">
+          <label for="intent-input" class="font-bold text-slate-900 block">遇到什麼問題？用一句話說說看</label>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="intent-input" placeholder="例如：廠商要我把影片著作權全部給他，可以簽嗎？" onkeydown="if(event.key==='Enter'){routeIntent()}" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1E3A8A]">
-            <button type="button" onclick="routeIntent()" class="px-5 py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-blue-800 text-white text-sm font-bold transition flex items-center justify-center gap-1.5">
-              <i data-lucide="git-branch" class="w-4 h-4 text-[#F59E0B]"></i> 幫我分流
-            </button>
+            <input type="text" id="intent-input" class="input !py-2.5" placeholder="例如：廠商要我把影片著作權全部給他，可以簽嗎？" onkeydown="if(event.key==='Enter'){routeIntent()}">
+            <button type="button" onclick="routeIntent()" class="btn btn-primary shrink-0"><i data-lucide="git-branch" class="w-4 h-4"></i>幫我找功能</button>
           </div>
           <div id="intent-result" class="text-xs text-slate-500"></div>
         </div>
 
-        <!-- 三大核心功能卡片（點擊切換視圖） -->
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-              <i data-lucide="git-branch" class="w-5 h-5 text-[#1E3A8A]"></i>
-              選擇你目前遇到的情境（意圖分流）
-            </h3>
-            <span class="text-xs text-slate-500 hidden sm:inline">點擊卡片立即進入對應工作區</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- 卡片 1：合約風險健檢 -->
-            <div onclick="switchTab('audit')" class="group bg-white rounded-2xl p-6 border border-slate-200 hover:border-[#1E3A8A] shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1E3A8A] text-xs font-bold border border-blue-100">情境一｜簽約前</span>
-                  <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#1E3A8A] group-hover:bg-[#1E3A8A] group-hover:text-white flex items-center justify-center transition">
-                    <i data-lucide="file-search" class="w-5 h-5"></i>
-                  </div>
-                </div>
-                <h4 class="text-lg font-bold text-slate-900">合約風險健檢</h4>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  上傳合約 PDF / 圖片或貼上文字，自動遮罩個資並於 3 分鐘內找出陷阱條款（如著作權全部讓與、無限次修改），附修改建議與協商話術。
-                </p>
-              </div>
-              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1E3A8A]">
-                <span>內建 YouTuber 業配合約範例</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
-              </div>
-            </div>
-
-            <!-- 卡片 2：合約範本產生 -->
-            <div onclick="switchTab('generator')" class="group bg-white rounded-2xl p-6 border border-slate-200 hover:border-[#1E3A8A] shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">情境二｜接案時</span>
-                  <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 group-hover:bg-[#F59E0B] group-hover:text-slate-900 flex items-center justify-center transition">
-                    <i data-lucide="file-signature" class="w-5 h-5"></i>
-                  </div>
-                </div>
-                <h4 class="text-lg font-bold text-slate-900">合約範本產生</h4>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  透過白話問答表單，即時生成雙贏的承攬合約、業配授權書、AI 顧問委任書，或自售線上課程／數位商品的合規退費條款。
-                </p>
-              </div>
-              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-amber-700">
-                <span>支援 B2B 接案與 B2C 課程退費條款</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
-              </div>
-            </div>
-
-            <!-- 卡片 3：糾紛處理導航 -->
-            <div onclick="switchTab('dispute')" class="group bg-white rounded-2xl p-6 border border-slate-200 hover:border-[#1E3A8A] shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold border border-rose-100">情境三｜遇爭議</span>
-                  <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white flex items-center justify-center transition">
-                    <i data-lucide="compass" class="w-5 h-5"></i>
-                  </div>
-                </div>
-                <h4 class="text-lg font-bold text-slate-900">糾紛處理導航</h4>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  上傳 LINE / IG 對話截圖整理「報價→同意→交稿→催款」證據時間軸，一鍵產生存證信函草稿，並提供免費調解與支付命令指引。
-                </p>
-              </div>
-              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-rose-700">
-                <span>內建插畫家遭拖欠款項時間軸</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 微型創業資源快捷入口 & 人本 AI 原則 -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- 女性微型創業法務包快捷入口 -->
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-lg border border-purple-100">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 微型創業資源快捷入口
-                </span>
-                <span class="text-xs text-slate-400">一人公司全生命週期支援</span>
-              </div>
-              <h4 class="text-lg font-bold text-slate-900">女性微型創業法務包 & 政府創業資源轉介</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                從工作室租約、合夥協議檢查，到 AI 創作著作權盤點，並整合勞動部「微型創業鳳凰貸款」與經濟部「女性創業飛雁計畫」免費諮詢資源。
-              </p>
-            </div>
-            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
-              <div class="flex flex-wrap gap-2 text-[11px] font-medium text-slate-600">
-                <span class="px-2 py-1 rounded bg-slate-100">微型創業鳳凰貸款</span>
-                <span class="px-2 py-1 rounded bg-slate-100">女性創業飛雁計畫</span>
-              </div>
-              <button type="button" onclick="switchTab('startup')" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition flex items-center gap-1.5">
-                進入創業法務包 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- 人本 AI 設計原則 -->
-          <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm space-y-3.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#F59E0B] uppercase tracking-wider">Human-Centered AI Principles</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-slate-300">人本 AI 設計</span>
-            </div>
-            <h4 class="text-lg font-bold">讓創作者更有能力做決定，而非讓 AI 替人決定</h4>
-            <ul class="text-xs text-slate-300 space-y-2.5">
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span><strong class="text-white">可解釋、降低幻覺：</strong>每項風險皆附白話說明與法條條號；引用不在檢索資料內的條號會被標記，不當成依據。</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span><strong class="text-white">人保有決定權：</strong>提供不傷和氣的協商話術，是否退讓、如何議價完全由你決定。</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span><strong class="text-white">知道界線並主動轉介：</strong>偵測高金額、涉訟或跨國爭議時，主動銜接法扶與律師。</span>
-              </li>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" onclick="switchTab('audit')" class="card p-5 text-left hover:border-[#1E3A8A] transition group">
+            <span class="text-xs font-bold text-[#1E3A8A]">簽約前</span>
+            <h3 class="text-lg font-bold mt-1">合約健檢</h3>
+            <ul class="text-sm text-slate-600 mt-2 space-y-1 list-disc pl-4">
+              <li>逐條標出風險</li>
+              <li>附法條與修改建議</li>
+              <li>提供協商話術</li>
             </ul>
-          </div>
+          </button>
+          <button type="button" onclick="switchTab('generator')" class="card p-5 text-left hover:border-[#1E3A8A] transition group">
+            <span class="text-xs font-bold text-[#1E3A8A]">接案時</span>
+            <h3 class="text-lg font-bold mt-1">合約範本</h3>
+            <ul class="text-sm text-slate-600 mt-2 space-y-1 list-disc pl-4">
+              <li>填表產生合約草稿</li>
+              <li>接案、業配、顧問、課程</li>
+              <li>可匯出 Word／PDF</li>
+            </ul>
+          </button>
+          <button type="button" onclick="switchTab('dispute')" class="card p-5 text-left hover:border-[#1E3A8A] transition group">
+            <span class="text-xs font-bold text-[#C2410C]">遇爭議</span>
+            <h3 class="text-lg font-bold mt-1">糾紛導航</h3>
+            <ul class="text-sm text-slate-600 mt-2 space-y-1 list-disc pl-4">
+              <li>對話截圖整理成證據</li>
+              <li>產生存證信函草稿</li>
+              <li>調解、支付命令指引</li>
+            </ul>
+          </button>
         </div>
+
+        <button type="button" onclick="switchTab('startup')" class="w-full card px-5 py-3.5 flex items-center justify-between text-sm hover:border-[#1E3A8A] transition">
+          <span><strong>準備創業？</strong><span class="text-slate-600">　租約、合夥、AI 著作權與政府資源</span></span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-[#1E3A8A]"></i>
+        </button>
+
+        <details class="card px-5 py-4 text-sm">
+          <summary class="font-semibold text-slate-700">LawPocket 怎麼運作？</summary>
+          <ul class="mt-3 space-y-1.5 text-slate-600 list-disc pl-5">
+            <li><strong>有依據才回答：</strong>AI 只能依內建的法條與條款風險庫回答，引用的條號會再經程式驗證。</li>
+            <li><strong>決定權在你：</strong>提供修改建議與協商話術，要不要讓步由你決定。</li>
+            <li><strong>知道界線：</strong>金額高、已涉訟、跨國或刑事案件，會主動建議找法扶或律師。</li>
+            <li><strong>保護個資：</strong>貼上的文字會先遮罩身分證、手機、Email、帳號；本站不儲存檔案。</li>
+          </ul>
+          <p class="mt-3 text-xs text-slate-500">知識庫：法條（取自全國法規資料庫）＋創作者條款風險庫；判決摘要建置中。</p>
+        </details>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- 模組二：核心功能 A - 合約風險健檢 (含文件上傳預覽區)            -->
-      <!-- ============================================================== -->
-      <section id="tab-audit" class="tab-content hidden space-y-6">
-        <!-- 標題與一鍵載入範例按鈕 -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-bold text-slate-900">合約風險健檢</h2>
-            <p class="text-sm text-slate-600 mt-1">步驟 1：上傳合約與自動個資遮罩 → 步驟 2：左右對照風險報告與固定五欄位解析</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="loadSampleContract('youtuber')" class="px-4 py-2 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold hover:bg-blue-800 transition flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="play-circle" class="w-4 h-4 text-[#F59E0B]"></i> 範例資料：YouTuber 業配合約
-            </button>
-            <button type="button" onclick="loadSampleContract('ai_designer')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition flex items-center gap-1.5">
-              <i data-lucide="cpu" class="w-4 h-4 text-[#1E3A8A]"></i> 範例資料：AI 設計接案合約
-            </button>
-          </div>
+      <!-- ============================== 合約健檢 ============================== -->
+      <section id="tab-audit" class="tab-content hidden space-y-5">
+        <div>
+          <h2 class="text-2xl font-bold">合約健檢</h2>
+          <p class="text-sm text-slate-600 mt-1">上傳或貼上合約，逐條標出風險、法條與修改建議。</p>
         </div>
 
-        <!-- 步驟 1：文件上傳預覽區與隱私保護提示 -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-[#1E3A8A] text-white text-xs font-bold flex items-center justify-center">1</span>
-              <h3 class="text-sm font-bold text-slate-900">文件上傳預覽區（拖曳上傳 PDF / 圖片 / TXT 或貼上合約條文）</h3>
+        <div class="card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex gap-1">
+              <button type="button" onclick="switchAuditInputMode('file')" id="btn-mode-file" class="seg seg-active">上傳檔案</button>
+              <button type="button" onclick="switchAuditInputMode('text')" id="btn-mode-text" class="seg">貼上文字</button>
             </div>
-            <div class="flex gap-2">
-              <button type="button" onclick="switchAuditInputMode('file')" id="btn-mode-file" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-[#1E3A8A] border border-blue-200 transition">
-                檔案上傳與預覽
-              </button>
-              <button type="button" onclick="switchAuditInputMode('text')" id="btn-mode-text" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
-                直接貼上合約文字
-              </button>
+            <div class="flex items-center gap-1.5 text-xs text-slate-500">
+              <span>看範例：</span>
+              <button type="button" onclick="loadSampleContract('youtuber')" class="text-[#1E3A8A] font-semibold hover:underline">業配合約</button>
+              <span>／</span>
+              <button type="button" onclick="loadSampleContract('ai_designer')" class="text-[#1E3A8A] font-semibold hover:underline">AI 設計接案</button>
             </div>
           </div>
 
-          <!-- 模式 A：檔案拖曳上傳與即時預覽區 -->
           <div id="audit-input-file" class="space-y-3">
             <div id="contract-dropzone"
                  onclick="document.getElementById('contract-file-input').click()"
                  ondragover="handleDragOver(event, 'contract-dropzone')"
                  ondragleave="handleDragLeave(event, 'contract-dropzone')"
                  ondrop="handleContractDrop(event)"
-                 class="border-2 border-dashed border-slate-300 hover:border-[#1E3A8A] rounded-2xl p-6 text-center cursor-pointer transition bg-slate-50/80 hover:bg-blue-50/30">
+                 class="border-2 border-dashed border-slate-300 hover:border-[#1E3A8A] rounded-xl p-6 text-center cursor-pointer transition bg-slate-50">
               <input type="file" id="contract-file-input" class="hidden" accept=".pdf,.png,.jpg,.jpeg,.txt" onchange="handleContractFileSelect(event)">
-              <div class="w-12 h-12 rounded-2xl bg-blue-100 text-[#1E3A8A] flex items-center justify-center mx-auto mb-3 shadow-sm">
-                <i data-lucide="upload-cloud" class="w-6 h-6"></i>
-              </div>
-              <p class="text-sm font-bold text-slate-800">點擊選擇合約檔案，或將檔案拖曳至此處上傳</p>
-              <p class="text-xs text-slate-500 mt-1">支援 PDF 文件、手機翻拍合約照片（JPG/PNG）、純文字檔（TXT）</p>
+              <i data-lucide="upload-cloud" class="w-7 h-7 text-[#1E3A8A] mx-auto"></i>
+              <p class="text-sm font-bold mt-2">點擊或拖曳合約到這裡</p>
+              <p class="text-xs text-slate-500 mt-1">PDF、照片（JPG／PNG）或 TXT</p>
             </div>
-
-            <!-- 文件上傳預覽卡片（上傳後動態顯示檔案資訊與圖片/文件預覽） -->
-            <div id="uploaded-contract-preview-card" class="hidden rounded-xl border border-blue-200 bg-blue-50/40 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                <!-- 縮圖或文件圖示預覽 -->
-                <div id="uploaded-contract-thumb" class="w-14 h-14 rounded-xl bg-white border border-blue-200 flex items-center justify-center text-[#1E3A8A] shrink-0 overflow-hidden shadow-sm">
-                  <i data-lucide="file-text" class="w-7 h-7"></i>
+            <div id="uploaded-contract-preview-card" class="hidden rounded-xl border border-blue-200 bg-blue-50 p-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="uploaded-contract-thumb" class="w-11 h-11 rounded-lg bg-white border border-blue-200 flex items-center justify-center text-[#1E3A8A] shrink-0 overflow-hidden">
+                  <i data-lucide="file-text" class="w-5 h-5"></i>
                 </div>
-                <div class="space-y-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-sm font-bold text-slate-900" id="uploaded-contract-name">合約文件.pdf</span>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">✓ 已完成 OCR 與個資遮罩</span>
-                  </div>
-                  <p class="text-xs text-slate-600" id="uploaded-contract-meta">檔案大小：128 KB｜解析狀態：已自動對應至下方風險健檢報告</p>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold truncate" id="uploaded-contract-name">合約文件.pdf</div>
+                  <p class="text-xs text-slate-600 truncate" id="uploaded-contract-meta"></p>
                 </div>
               </div>
-              <button type="button" onclick="clearUploadedContract()" class="text-xs text-slate-500 hover:text-rose-600 font-medium px-3 py-1.5 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 transition shrink-0">
-                移除檔案
-              </button>
+              <button type="button" onclick="clearUploadedContract()" class="text-xs text-slate-500 hover:text-slate-900 shrink-0">移除</button>
             </div>
           </div>
 
-          <!-- 模式 B：直接貼上合約文字 -->
           <div id="audit-input-text" class="hidden space-y-3">
-            <textarea id="custom-contract-textarea" rows="4" placeholder="請在此貼上你想檢查的合約條款（例如：乙方同意將本著作之著作財產權全部讓與甲方，且甲方得無限期於任何媒體使用，乙方應修改至甲方滿意為止...）" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:border-[#1E3A8A]"></textarea>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-slate-500">提示：送出前會自動遮罩身分證字號、手機、Email、銀行帳號</span>
-              <button type="button" onclick="analyzeCustomContractText()" class="px-4 py-2 rounded-xl bg-[#1E3A8A] hover:bg-blue-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-                <i data-lucide="sparkles" class="w-4 h-4 text-[#F59E0B]"></i> 開始 AI 風險健檢
-              </button>
+            <textarea id="custom-contract-textarea" rows="5" class="input" placeholder="貼上合約條文，例如：乙方同意將本著作之著作財產權全部讓與甲方，且應修改至甲方滿意為止……"></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="analyzeCustomContractText()" class="btn btn-primary"><i data-lucide="sparkles" class="w-4 h-4"></i>開始健檢</button>
             </div>
           </div>
 
-          <!-- 明確顯示：自動個資遮罩保護中 -->
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                <i data-lucide="eye-off" class="w-4 h-4"></i>
-              </div>
-              <div class="text-xs">
-                <div class="font-bold text-emerald-950">自動個資遮罩（身分證字號、手機、Email、銀行帳號；姓名請自行遮蔽）</div>
-                <div class="text-emerald-700 mt-0.5">貼上的文字會先在瀏覽器內遮罩再送出分析。上傳 PDF／圖片時，原檔會送至 AI 服務辨識，請只使用範例或已去識別化的合約。</div>
-              </div>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg bg-white text-emerald-800 border border-emerald-300 text-[11px] font-bold shrink-0">
-              Privacy-First UX
-            </span>
-          </div>
+          <details class="text-xs text-slate-600">
+            <summary><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#1E3A8A]"></i>個資保護說明</summary>
+            <ul class="mt-2 space-y-1 list-disc pl-5">
+              <li>貼上的文字會先自動遮罩身分證字號、手機、Email、銀行帳號；姓名請自行遮蔽。</li>
+              <li>上傳 PDF／照片時，原檔會送到 AI 服務辨識。</li>
+              <li>本站不儲存任何檔案。</li>
+            </ul>
+          </details>
         </div>
 
-        <!-- 步驟 2：風險健檢報告介面（左右分欄設計） -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- 左側：合約原文預覽（5 欄） -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden lg:sticky lg:top-6">
-            <div class="bg-slate-100 px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5 truncate">
-                <i data-lucide="file-text" class="w-4 h-4 text-[#1E3A8A] shrink-0"></i>
-                <span id="contract-title" class="truncate">YouTuber 品牌業配合約書（去識別化預覽）</span>
-              </span>
-              <span class="text-[11px] text-slate-500 shrink-0">點擊標色段落連動</span>
+        <!-- 健檢結果 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 card overflow-hidden lg:sticky lg:top-6">
+            <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+              <span id="contract-title" class="text-xs font-bold truncate">合約原文</span>
+              <span class="text-[11px] text-slate-400 shrink-0">點段落對照</span>
             </div>
-            <div id="contract-body" class="p-5 text-sm leading-relaxed text-slate-700 space-y-4 max-h-[660px] overflow-y-auto">
-              <!-- 由 JavaScript 動態渲染 -->
-            </div>
+            <div id="contract-body" class="p-4 text-sm leading-relaxed text-slate-700 space-y-3 max-h-[620px] overflow-y-auto"></div>
           </div>
 
-          <!-- 右側：固定五欄位結構化輸出卡片（7 欄） -->
-          <div class="lg:col-span-7 space-y-4">
-            <!-- 風險統計摘要條 -->
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <div class="text-center px-3.5 py-1.5 bg-red-50 rounded-xl border border-red-100">
-                  <div class="text-lg font-bold text-[#DC2626]" id="count-high">2</div>
-                  <div class="text-[11px] text-red-700 font-semibold">高風險</div>
-                </div>
-                <div class="text-center px-3.5 py-1.5 bg-orange-50 rounded-xl border border-orange-100">
-                  <div class="text-lg font-bold text-[#EA580C]" id="count-mid">1</div>
-                  <div class="text-[11px] text-orange-700 font-semibold">中風險</div>
-                </div>
-                <div class="text-center px-3.5 py-1.5 bg-emerald-50 rounded-xl border border-emerald-100">
-                  <div class="text-lg font-bold text-[#16A34A]" id="count-low">1</div>
-                  <div class="text-[11px] text-emerald-700 font-semibold">低風險／待確認</div>
-                </div>
+          <div class="lg:col-span-7 space-y-3">
+            <div class="card p-4">
+              <div class="flex items-center gap-2 text-sm">
+                <span class="px-3 py-1.5 rounded-lg bg-orange-50 text-[#C2410C] font-bold">高風險 <span id="count-high">0</span></span>
+                <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 font-bold">中風險 <span id="count-mid">0</span></span>
+                <span class="px-3 py-1.5 rounded-lg bg-blue-50 text-[#1E3A8A] font-bold">其他 <span id="count-low">0</span></span>
               </div>
-              <div class="text-xs text-slate-500 text-right space-y-0.5">
-                <div>分析方式：<strong class="text-slate-800" id="analysis-mode">範例資料</strong>｜耗時：<strong class="text-slate-800" id="analysis-time">—</strong>（目標 ≤ 3 分鐘）</div>
-                <div>出處驗證：<strong class="text-[#16A34A]" id="citation-status">法條皆來自條款風險庫</strong></div>
-              </div>
+              <details class="mt-3 text-xs text-slate-500">
+                <summary>分析資訊</summary>
+                <ul class="mt-2 space-y-1 pl-5 list-disc">
+                  <li>分析方式：<span id="analysis-mode" class="text-slate-800 font-semibold">範例資料</span></li>
+                  <li>耗時：<span id="analysis-time" class="text-slate-800 font-semibold">—</span></li>
+                  <li>出處驗證：<span id="citation-status" class="text-slate-800 font-semibold">—</span></li>
+                </ul>
+              </details>
             </div>
-
-            <!-- 五欄位卡片列表容器 -->
-            <div id="risk-cards-container" class="space-y-4">
-              <!-- 由 JavaScript 動態渲染 -->
-            </div>
+            <div id="risk-cards-container" class="space-y-3"></div>
           </div>
         </div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- 模組三：核心功能 B - 合約範本產生器                             -->
-      <!-- ============================================================== -->
-      <section id="tab-generator" class="tab-content hidden space-y-6">
+      <!-- ============================== 合約範本 ============================== -->
+      <section id="tab-generator" class="tab-content hidden space-y-5">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">合約範本產生器</h2>
-          <p class="text-sm text-slate-600 mt-1">透過白話問答表單，即時生成雙贏的承攬/授權合約或符合消保法之課程退費條款。</p>
+          <h2 class="text-2xl font-bold">合約範本</h2>
+          <p class="text-sm text-slate-600 mt-1">填幾個欄位，右邊即時產生合約草稿。</p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- 左側白話問答表單（5 欄） -->
-          <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 card p-5 space-y-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">1. 選擇合作身分與情境</label>
-              <select id="gen-type" onchange="updateContractDraft()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#1E3A8A]">
-                <option value="freelance">設計接案（平面／插畫／影像承攬合約）</option>
-                <option value="kol">業配合作（YouTuber／Podcaster 社群授權合約）</option>
-                <option value="advisor">AI 顧問／企業內訓委任合約</option>
-                <option value="course">自售線上課程／數位商品（購買與退費條款）</option>
+              <label class="label" for="gen-type">合作類型</label>
+              <select id="gen-type" onchange="updateContractDraft()" class="input">
+                <option value="freelance">設計接案（承攬）</option>
+                <option value="kol">業配合作（授權）</option>
+                <option value="advisor">AI 顧問／企業內訓（委任）</option>
+                <option value="course">自售線上課程／數位商品</option>
               </select>
             </div>
 
-            <!-- 選擇「數位商品/課程」時自動跳出的黃色提醒框 -->
-            <div id="consumer-law-alert" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 text-xs text-amber-950 space-y-1.5 shadow-sm">
-              <div class="font-bold flex items-center gap-1.5 text-amber-800">
-                <i data-lucide="alert-triangle" class="w-4 h-4 text-[#F59E0B] shrink-0"></i>
-                <span>依消保法第 19 條，須事先告知並取得同意，才能排除七日解除權</span>
-              </div>
-              <p class="leading-relaxed text-amber-900">
-                販售線上課程、電子書或模板時，你屬於消保法下的「企業經營者」。若未在購買結帳前明確揭露並讓消費者勾選同意，消費者仍可主張 7 日無條件退費！系統已自動為你帶入合規條文。
-              </p>
+            <div id="consumer-law-alert" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-slate-800">
+              <p class="font-bold flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-4 h-4 text-[#C2410C]"></i>七日解除權提醒（消保法第 19 條）</p>
+              <ul class="mt-1.5 space-y-1 list-disc pl-5">
+                <li>賣線上課程、電子書或模板，你是「企業經營者」。</li>
+                <li>結帳前沒有明確告知並取得同意，消費者仍可 7 日內退費。</li>
+              </ul>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">2. 專案／課程名稱</label>
-              <input type="text" id="gen-project" value="品牌形象短影音製作專案（含腳本企劃與剪輯）" oninput="updateContractDraft()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-[#1E3A8A]">
+              <label class="label" for="gen-project">專案／課程名稱</label>
+              <input type="text" id="gen-project" value="品牌形象短影音製作（含腳本與剪輯）" oninput="updateContractDraft()" class="input">
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">3. 報酬／售價（新臺幣）</label>
+                <label class="label" for="gen-price">報酬（新臺幣）</label>
                 <div class="flex gap-1.5">
-                  <input type="text" id="gen-price" value="35,000" oninput="updateContractDraft()" class="w-full min-w-0 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-[#1E3A8A]">
-                  <select id="gen-tax" onchange="updateContractDraft()" class="rounded-xl border border-slate-300 px-2 py-2 text-sm bg-white focus:outline-none focus:border-[#1E3A8A]">
+                  <input type="text" id="gen-price" value="35,000" oninput="updateContractDraft()" class="input min-w-0">
+                  <select id="gen-tax" onchange="updateContractDraft()" class="input !w-auto !px-2">
                     <option value="未稅">未稅</option>
                     <option value="含稅">含稅</option>
                   </select>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">4. 免費修改次數上限</label>
-                <select id="gen-revisions" onchange="updateContractDraft()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#1E3A8A]">
-                  <option value="2 次">2 次（超過加收 10%）</option>
-                  <option value="3 次" selected>3 次（超過加收 10%）</option>
-                  <option value="1 次">1 次（僅限微調）</option>
+                <label class="label" for="gen-revisions">免費修改次數</label>
+                <select id="gen-revisions" onchange="updateContractDraft()" class="input">
+                  <option value="1 次">1 次</option>
+                  <option value="2 次">2 次</option>
+                  <option value="3 次" selected>3 次</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">5. 著作權歸屬與授權範圍</label>
-              <select id="gen-ip" onchange="updateContractDraft()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:border-[#1E3A8A]">
-                <option value="non_exclusive">創作者保留著作權，授權業主於官方社群使用 1 年（推薦）</option>
-                <option value="transfer_after_pay">於業主「付清全部款項」後，著作財產權始讓與業主</option>
+              <label class="label" for="gen-ip">著作權</label>
+              <select id="gen-ip" onchange="updateContractDraft()" class="input">
+                <option value="non_exclusive">保留著作權，授權對方使用 1 年（推薦）</option>
+                <option value="transfer_after_pay">付清全款後才讓與</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">6. 驗收期限與付款日</label>
-              <input type="text" id="gen-payment" value="交件後 7 日內未提出異議視為驗收合格；驗收後 15 日內匯款" oninput="updateContractDraft()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-[#1E3A8A]">
+              <label class="label" for="gen-payment">驗收與付款</label>
+              <input type="text" id="gen-payment" value="交件後 7 日內未提出異議視為驗收合格；驗收後 15 日內匯款" oninput="updateContractDraft()" class="input">
             </div>
           </div>
 
-          <!-- 右側即時合約草案預覽（7 欄） -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
-            <div class="bg-slate-100 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <i data-lucide="file-check" class="w-4 h-4 text-[#16A34A]"></i>
-                即時生成合約草案（已納入防呆保護條款）
-              </span>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="copyGeneratedContract()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition flex items-center gap-1">
-                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> 複製全文
-                </button>
-                <button type="button" onclick="downloadWordDoc()" class="px-3 py-1.5 rounded-lg bg-[#1E3A8A] text-white text-xs font-semibold hover:bg-blue-800 transition flex items-center gap-1">
-                  <i data-lucide="download" class="w-3.5 h-3.5"></i> 匯出 Word
-                </button>
-                <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-[#F59E0B] text-slate-900 text-xs font-bold hover:bg-amber-400 transition flex items-center gap-1">
-                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> 列印 / 存為 PDF
-                </button>
+          <div class="lg:col-span-7 card overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold">合約草稿</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="copyGeneratedContract()" class="btn btn-ghost !py-1.5 !px-3 !text-xs"><i data-lucide="copy" class="w-3.5 h-3.5"></i>複製</button>
+                <button type="button" onclick="downloadWordDoc()" class="btn btn-primary !py-1.5 !px-3 !text-xs"><i data-lucide="download" class="w-3.5 h-3.5"></i>Word</button>
+                <button type="button" onclick="window.print()" class="btn btn-ghost !py-1.5 !px-3 !text-xs"><i data-lucide="printer" class="w-3.5 h-3.5"></i>PDF</button>
               </div>
             </div>
-            <div id="generated-contract-output" class="p-6 text-sm text-slate-800 leading-relaxed whitespace-pre-line flex-1 bg-white">
-              <!-- 由 JavaScript 動態生成 -->
-            </div>
+            <div id="generated-contract-output" class="p-5 text-sm text-slate-800 leading-relaxed whitespace-pre-line"></div>
           </div>
         </div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- 模組四：核心功能 C - 糾紛處理導航 (含截圖上傳預覽區)            -->
-      <!-- ============================================================== -->
-      <section id="tab-dispute" class="tab-content hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-bold text-slate-900">糾紛處理導航：對話證據時間軸</h2>
-            <p class="text-sm text-slate-600 mt-1">上傳 LINE / IG 對話截圖整理證據時間軸，一鍵產生存證信函草稿與低成本追討指引。</p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 text-amber-950 text-xs font-bold border border-amber-300 shrink-0">
-            <i data-lucide="clock" class="w-4 h-4 text-[#EA580C]"></i>
-            2 年請求權時效提醒：承攬報酬請求權時效為 2 年（民法第 127 條第 7 款）
-          </span>
+      <!-- ============================== 糾紛導航 ============================== -->
+      <section id="tab-dispute" class="tab-content hidden space-y-5">
+        <div>
+          <h2 class="text-2xl font-bold">糾紛導航</h2>
+          <p class="text-sm text-slate-600 mt-1">上傳對話截圖，整理成證據時間軸與存證信函草稿。</p>
+          <p class="text-xs text-[#C2410C] font-semibold mt-2 flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i>接案報酬 2 年內要請求，否則可能罹於時效（民法第 127 條第 7 款）</p>
         </div>
 
-        <!-- 對話截圖上傳預覽區 -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-[#1E3A8A] text-white text-xs font-bold flex items-center justify-center">1</span>
-              <h3 class="text-sm font-bold text-slate-900">LINE / IG 對話截圖上傳預覽區（支援多張截圖批次上傳或貼上文字）</h3>
-            </div>
-            <div class="flex gap-2">
-              <button type="button" onclick="switchChatInputMode('image')" id="btn-chat-image" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-[#1E3A8A] border border-blue-200 transition">
-                上傳對話截圖（PNG / JPG）
-              </button>
-              <button type="button" onclick="switchChatInputMode('text')" id="btn-chat-text" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
-                貼上 LINE 聊天文字
-              </button>
-            </div>
+        <div class="card p-5 space-y-4">
+          <div class="flex gap-1">
+            <button type="button" onclick="switchChatInputMode('image')" id="btn-chat-image" class="seg seg-active">上傳截圖</button>
+            <button type="button" onclick="switchChatInputMode('text')" id="btn-chat-text" class="seg">貼上文字</button>
           </div>
 
-          <!-- 模式 A：多張對話截圖上傳與畫廊預覽 -->
           <div id="chat-input-image" class="space-y-3">
             <div id="chat-dropzone"
                  onclick="document.getElementById('chat-file-input').click()"
                  ondragover="handleDragOver(event, 'chat-dropzone')"
                  ondragleave="handleDragLeave(event, 'chat-dropzone')"
                  ondrop="handleChatDrop(event)"
-                 class="border-2 border-dashed border-slate-300 hover:border-[#1E3A8A] rounded-2xl p-5 text-center cursor-pointer transition bg-slate-50/80 hover:bg-blue-50/30">
-              <input type="file" id="chat-file-input" class="hidden" multiple accept="image/*,.txt" onchange="handleChatFileSelect(event)">
-              <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-blue-100 text-[#1E3A8A] flex items-center justify-center shrink-0">
-                  <i data-lucide="images" class="w-5 h-5"></i>
-                </div>
-                <div class="text-center sm:text-left">
-                  <p class="text-sm font-bold text-slate-800">點擊選取或拖曳多張 LINE / IG 對話截圖至此上傳</p>
-                  <p class="text-xs text-slate-500">AI 將自動辨識截圖時間與關鍵對話，並重組為下方「證據時間軸」</p>
-                </div>
-              </div>
+                 class="border-2 border-dashed border-slate-300 hover:border-[#1E3A8A] rounded-xl p-5 text-center cursor-pointer transition bg-slate-50">
+              <input type="file" id="chat-file-input" class="hidden" multiple accept="image/*" onchange="handleChatFileSelect(event)">
+              <i data-lucide="images" class="w-6 h-6 text-[#1E3A8A] mx-auto"></i>
+              <p class="text-sm font-bold mt-2">點擊或拖曳 LINE／IG 截圖（可多張）</p>
             </div>
-
-            <!-- 截圖縮圖預覽畫廊 -->
-            <div class="space-y-2 pt-1">
-              <div class="flex items-center justify-between text-xs text-slate-500">
-                <span id="chat-gallery-label" class="font-medium text-slate-700">目前載入範例：插畫家小晴遭拖欠款項 LINE 對話截圖（共 4 張）</span>
-                <button type="button" onclick="resetChatDemo()" class="text-[#1E3A8A] hover:underline font-semibold">還原預設範例</button>
-              </div>
-              <div id="chat-thumbnails" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <!-- 由 JavaScript 動態渲染縮圖卡片 -->
-              </div>
+            <div class="flex items-center justify-between text-xs">
+              <span id="chat-gallery-label" class="text-slate-600"></span>
+              <button type="button" onclick="resetChatDemo()" class="text-[#1E3A8A] font-semibold hover:underline shrink-0">看範例</button>
             </div>
+            <div id="chat-thumbnails" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
           </div>
 
-          <!-- 模式 B：貼上 LINE 匯出文字 -->
           <div id="chat-input-text" class="hidden space-y-3">
-            <textarea id="custom-chat-textarea" rows="4" placeholder="請貼上 LINE 聊天紀錄文字（例如：
-2026/09/01 10:00 我：Logo設計報價15,000元，9/10交稿
+            <textarea id="custom-chat-textarea" rows="5" class="input" placeholder="貼上 LINE 聊天紀錄，例如：
+2026/09/01 10:00 我：Logo 設計報價 15,000 元，9/10 交稿
 2026/09/01 10:15 客戶：好，沒問題請開始製作
 2026/09/10 17:00 我：已交付完稿檔案
-2026/10/15 14:00 我：請問款項何時匯款呢？）" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:border-[#1E3A8A]"></textarea>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-slate-500">系統會自動擷取報價金額與時間節點，並同步更新右側存證信函草稿</span>
-              <button type="button" onclick="analyzeCustomChatText()" class="px-4 py-2 rounded-xl bg-[#1E3A8A] hover:bg-blue-800 text-white text-xs font-bold transition flex items-center gap-1.5">
-                <i data-lucide="list-checks" class="w-4 h-4 text-[#F59E0B]"></i> 生成證據時間軸與存證信函
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 民法第 153 條口頭/訊息合意提示 -->
-        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-start gap-3">
-          <i data-lucide="info" class="w-5 h-5 text-[#1E3A8A] shrink-0 mt-0.5"></i>
-          <div class="text-xs sm:text-sm text-blue-950 leading-relaxed">
-            <strong>依民法第 153 條，口頭／訊息合意也能成立契約。</strong> 契約不以簽署紙本為必要；雙方對工作內容與報酬意思表示一致，契約即可成立。發生爭議時，LINE 或 IG 對話紀錄可作為證明雙方合意的證據。
-          </div>
-        </div>
-
-        <!-- 左右分欄：垂直證據時間軸 vs 存證信函與下一步行動 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- 左側：垂直證據時間軸（6 欄） -->
-          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-            <h3 class="text-base font-bold text-slate-900 mb-5 flex items-center gap-2">
-              <i data-lucide="list-ordered" class="w-5 h-5 text-[#1E3A8A]"></i>
-              AI 萃取對話證據時間軸（報價 → 業主同意 → 正式交稿 → 催款未果）
-            </h3>
-            <div id="timeline-nodes-container" class="relative border-l-2 border-blue-200 ml-3 space-y-6 pb-2">
-              <!-- 由 JavaScript 動態渲染 -->
+2026/10/15 14:00 我：請問款項何時匯款呢？"></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="analyzeCustomChatText()" class="btn btn-primary"><i data-lucide="list-checks" class="w-4 h-4"></i>整理時間軸</button>
             </div>
           </div>
 
-          <!-- 右側：Step 1 存證信函草稿 + Step 2 行動導航（6 欄） -->
-          <div class="lg:col-span-6 space-y-4">
-            <!-- Step 1 -->
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <details class="text-xs text-slate-600">
+            <summary class="font-semibold">沒簽紙本合約，對話紀錄有用嗎？</summary>
+            <ul class="mt-2 space-y-1 list-disc pl-5">
+              <li>雙方對工作內容與報酬意思表示一致，契約就可以成立（民法第 153 條）。</li>
+              <li>發生爭議時，LINE／IG 對話可以作為雙方合意的證據。</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          <div class="card p-5">
+            <h3 class="font-bold mb-4 flex items-center gap-2"><i data-lucide="list-ordered" class="w-4 h-4 text-[#1E3A8A]"></i>證據時間軸</h3>
+            <div id="timeline-nodes-container" class="relative border-l-2 border-blue-100 ml-2 space-y-5 pb-1"></div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="card p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base font-bold text-slate-900">Step 1：存證信函草稿（已自動帶入時間軸事實）</h3>
-                <button type="button" onclick="copyNoticeDraft()" class="px-3.5 py-1.5 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold hover:bg-blue-800 transition flex items-center gap-1.5 shrink-0">
-                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> 一鍵複製草稿
-                </button>
+                <h3 class="font-bold">① 存證信函草稿</h3>
+                <button type="button" onclick="copyNoticeDraft()" class="btn btn-primary !py-1.5 !px-3 !text-xs"><i data-lucide="copy" class="w-3.5 h-3.5"></i>複製</button>
               </div>
-              <div id="legal-notice-draft" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 leading-relaxed whitespace-pre-line font-mono"></div>
+              <div id="legal-notice-draft" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 leading-relaxed whitespace-pre-line"></div>
             </div>
 
-            <!-- Step 2 -->
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3.5">
-              <h3 class="text-base font-bold text-slate-900">Step 2：免費調解與法院支付命令教學指引</h3>
-              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1">
-                <div class="text-xs font-bold text-[#1E3A8A] flex items-center gap-1.5">
-                  <i data-lucide="users" class="w-4 h-4"></i> 管道 A｜向鄉鎮市區調解委員會聲請調解（完全免費）
-                </div>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  攜帶列印出來的「對話證據時間軸」與存證信函收執聯，向對方所在地公所調解委員會聲請調解；調解成立經法院核定後，與確定判決有同一效力。
-                </p>
-              </div>
-              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1">
-                <div class="text-xs font-bold text-[#1E3A8A] flex items-center gap-1.5">
-                  <i data-lucide="gavel" class="w-4 h-4"></i> 管道 B｜向法院聲請核發支付命令（裁判費僅 500 元）
-                </div>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  依民事訴訟法第 508 條，債權人請求給付金錢得聲請發支付命令；債務人收到後 20 日內未提出異議，即可直接聲請強制執行。金額 10 萬元以下亦適用小額訴訟程序。
-                </p>
-              </div>
+            <div class="card p-5 space-y-2.5 text-sm">
+              <h3 class="font-bold">② 對方仍不付款？</h3>
+              <details>
+                <summary class="font-semibold text-[#1E3A8A]">申請調解（免費）</summary>
+                <ul class="mt-2 text-xs text-slate-600 space-y-1 list-disc pl-5">
+                  <li>向對方所在地的鄉鎮市區公所調解委員會申請。</li>
+                  <li>帶著時間軸與存證信函收執聯。</li>
+                  <li>調解成立並經法院核定後，與確定判決有同一效力。</li>
+                </ul>
+              </details>
+              <details>
+                <summary class="font-semibold text-[#1E3A8A]">聲請支付命令（裁判費 500 元）</summary>
+                <ul class="mt-2 text-xs text-slate-600 space-y-1 list-disc pl-5">
+                  <li>請求給付金錢可向法院聲請（民事訴訟法第 508 條）。</li>
+                  <li>對方收到後 20 日內沒有異議，可聲請強制執行。</li>
+                  <li>金額 10 萬元以下也可走小額訴訟。</li>
+                </ul>
+              </details>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- 模組五：女性微型創業與一人公司法務包                           -->
-      <!-- ============================================================== -->
-      <section id="tab-startup" class="tab-content hidden space-y-6">
+      <!-- ============================== 創業準備 ============================== -->
+      <section id="tab-startup" class="tab-content hidden space-y-5">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">女性微型創業與 AI 一人公司法務包</h2>
-          <p class="text-sm text-slate-600 mt-1">兼顧家庭與事業的微型創業者專屬：從開店租約、合夥協議、AI 創作著作權，到政府創業資源精準轉介。</p>
+          <h2 class="text-2xl font-bold">創業準備</h2>
+          <p class="text-sm text-slate-600 mt-1">一人公司與女性微型創業者常見的法律準備。</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-            <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-bold border border-purple-100">開店與合夥防雷</span>
-            <h3 class="font-bold text-slate-900 text-base">工作室租約與合夥協議檢核</h3>
-            <ul class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
-              <li>• <strong>商業登記條款：</strong>確認租約是否允許辦理行號或公司登記，以及二代健保與房屋稅增加由誰負擔。</li>
-              <li>• <strong>合夥分潤與退夥：</strong>事前白紙黑字約定出資比例、分潤週期，以及因家庭照顧需退出時的股權買回計算方式。</li>
+        <div class="space-y-3">
+          <details class="card p-5" open>
+            <summary class="font-bold">工作室租約與合夥</summary>
+            <ul class="mt-3 text-sm text-slate-600 space-y-1.5 list-disc pl-5">
+              <li>租約是否允許辦理行號或公司登記。</li>
+              <li>房屋稅、健保等增加的費用由誰負擔。</li>
+              <li>合夥前寫清楚：出資比例、分潤方式、退夥時如何計算。</li>
             </ul>
-          </div>
-
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1E3A8A] text-xs font-bold border border-blue-100">AI 時代新興條款</span>
-            <h3 class="font-bold text-slate-900 text-base">AI 生成內容原創保證與保密</h3>
-            <ul class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
-              <li>• <strong>著作權法第 3、10 條：</strong>純 AI 生成圖片或講義可能不受著作權保護，切勿簽署「保證 100% 人類原創並讓與全部著作權」。</li>
-              <li>• <strong>保留創作過程紀錄：</strong>建議留存 Prompt 修改紀錄與人類後製編排歷程，並確認所用 AI 工具具備商用授權。</li>
+          </details>
+          <details class="card p-5">
+            <summary class="font-bold">用 AI 創作的著作權</summary>
+            <ul class="mt-3 text-sm text-slate-600 space-y-1.5 list-disc pl-5">
+              <li>純 AI 生成的內容可能不受著作權保護（著作權法第 3、10 條）。</li>
+              <li>不要簽「保證 100% 人類原創並讓與全部著作權」。</li>
+              <li>保留 Prompt 與人工修改紀錄，並確認 AI 工具可商用。</li>
             </ul>
-          </div>
-
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">政府創業資源轉介</span>
-            <h3 class="font-bold text-slate-900 text-base">創業資金與免費顧問輔導</h3>
-            <div class="space-y-2.5 pt-1">
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-xs font-bold text-slate-900">勞動部｜微型創業鳳凰貸款</div>
-                <div class="text-[11px] text-slate-600 mt-1">提供低利創業貸款與創業輔導課程（貸款額度與申請資格以勞動部官網最新公告為準）。</div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-xs font-bold text-slate-900">經濟部｜女性創業飛雁計畫</div>
-                <div class="text-[11px] text-slate-600 mt-1">提供女性創業者育成、財務與法務諮詢及顧問輔導資源（實際內容以經濟部官網最新公告為準）。</div>
-              </div>
-            </div>
-          </div>
+          </details>
+          <details class="card p-5">
+            <summary class="font-bold">政府創業資源</summary>
+            <ul class="mt-3 text-sm text-slate-600 space-y-1.5 list-disc pl-5">
+              <li><strong>勞動部 微型創業鳳凰貸款：</strong>低利貸款與創業課程。</li>
+              <li><strong>經濟部 女性創業飛雁計畫：</strong>育成、諮詢與輔導。</li>
+              <li class="text-xs text-slate-500 list-none -ml-5">額度與資格以各部會官網最新公告為準。</li>
+            </ul>
+          </details>
         </div>
       </section>
 
     </div>
 
-    <!-- ==================== 全站底部固定免責聲明與轉介橫幅 ==================== -->
-    <footer class="mt-auto border-t border-slate-200 bg-white px-4 sm:px-6 py-4">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
-        <div class="flex items-center gap-2">
-          <i data-lucide="shield-alert" class="w-4 h-4 text-[#F59E0B] shrink-0"></i>
-          <span>本系統提供法律資訊與文件輔助，不取代律師正式法律意見。</span>
-        </div>
-        <button type="button" onclick="openReferralModal()" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] font-bold transition shrink-0 flex items-center gap-1">
-          <span>高金額或涉訟案件？需要真人專業協助</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </button>
+    <footer class="mt-auto border-t border-slate-200 bg-white px-4 sm:px-6 py-3">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>本系統提供法律資訊，不取代律師的法律意見。</span>
+        <button type="button" onclick="openReferralModal()" class="text-[#1E3A8A] font-semibold hover:underline">找真人協助 →</button>
       </div>
     </footer>
   </main>
 
-  <!-- ==================== 手機版底部導覽列 ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2 z-30 shadow-lg">
-    <button type="button" onclick="switchTab('dashboard')" id="mnav-dashboard" class="mnav-btn flex flex-col items-center text-[11px] text-[#1E3A8A] font-bold">
-      <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i> 總覽
-    </button>
-    <button type="button" onclick="switchTab('audit')" id="mnav-audit" class="mnav-btn flex flex-col items-center text-[11px] text-slate-500">
-      <i data-lucide="file-search" class="w-5 h-5 mb-0.5"></i> 合約健檢
-    </button>
-    <button type="button" onclick="switchTab('generator')" id="mnav-generator" class="mnav-btn flex flex-col items-center text-[11px] text-slate-500">
-      <i data-lucide="file-signature" class="w-5 h-5 mb-0.5"></i> 範本產生
-    </button>
-    <button type="button" onclick="switchTab('dispute')" id="mnav-dispute" class="mnav-btn flex flex-col items-center text-[11px] text-slate-500">
-      <i data-lucide="compass" class="w-5 h-5 mb-0.5"></i> 糾紛導航
-    </button>
-    <button type="button" onclick="switchTab('startup')" id="mnav-startup" class="mnav-btn flex flex-col items-center text-[11px] text-slate-500">
-      <i data-lucide="sparkles" class="w-5 h-5 mb-0.5"></i> 創業包
-    </button>
+  <!-- ==================== 手機版底部導覽 ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2 z-30">
+    <button type="button" onclick="switchTab('dashboard')" id="mnav-dashboard" class="mnav-btn flex flex-col items-center text-[11px] text-[#1E3A8A] font-bold"><i data-lucide="home" class="w-5 h-5 mb-0.5"></i>首頁</button>
+    <button type="button" onclick="switchTab('audit')" id="mnav-audit" class="mnav-btn flex flex-col items-center text-[11px] text-slate-500"><i data-lucide="file-search" class="w-5 h-5 mb-0.5"></i>健檢</button>
+    <button type="button" onclick="switchTab('generator')" id="mnav-generator" class="mnav-btn flex flex-col items-center text-[11px] text-slate-500"><i data-lucide="file-signature" class="w-5 h-5 mb-0.5"></i>範本</button>
+    <button type="button" onclick="switchTab('dispute')" id="mnav-dispute" class="mnav-btn flex flex-col items-center text-[11px] text-slate-500"><i data-lucide="compass" class="w-5 h-5 mb-0.5"></i>糾紛</button>
+    <button type="button" onclick="switchTab('startup')" id="mnav-startup" class="mnav-btn flex flex-col items-center text-[11px] text-slate-500"><i data-lucide="briefcase" class="w-5 h-5 mb-0.5"></i>創業</button>
   </nav>
 
-  <!-- ==================== 真人專業轉介互動視窗 (Modal) ==================== -->
-  <div id="referral-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-            <i data-lucide="life-buoy" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <h3 class="text-lg font-bold text-slate-900">需要真人專業協助？</h3>
-            <p class="text-xs text-slate-500">偵測到高金額、已進入訴訟或跨國爭議時，AI 主動為您銜接專業資源</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeReferralModal()" class="text-slate-400 hover:text-slate-600 p-1">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="space-y-3 text-sm">
-        <div class="p-4 rounded-xl border border-slate-200 hover:border-[#1E3A8A] transition bg-slate-50/50">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-[#1E3A8A]">1. 財團法人法律扶助基金會（法扶）</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-blue-100 text-[#1E3A8A] font-semibold">全國專線 412-8518</span>
-          </div>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">提供免費電話、視訊與現場法律諮詢；符合資力標準或特定專案者，可申請律師代理訴訟扶助。</p>
-        </div>
-
-        <div class="p-4 rounded-xl border border-slate-200 hover:border-[#1E3A8A] transition bg-slate-50/50">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-[#1E3A8A]">2. 鄉鎮市區調解委員會</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">免費民事調解</span>
-          </div>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">無需聘請律師即可聲請，可攜帶本系統匯出之「對話證據時間軸報告」作為佐證資料。</p>
-        </div>
-
-        <div class="p-4 rounded-xl border border-slate-200 hover:border-[#1E3A8A] transition bg-slate-50/50">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-[#1E3A8A]">3. 律師諮詢（合作律師規劃中）</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">附健檢摘要加速諮詢</span>
-          </div>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">規劃與智財、商務律師合作：使用者可將「合約風險五欄位摘要」帶去諮詢，節省前期整理案情的時間。</p>
-        </div>
-      </div>
-
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeReferralModal()" class="px-5 py-2.5 rounded-xl bg-[#1E3A8A] text-white text-sm font-bold hover:bg-blue-800 transition">
-          關閉視窗
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== AI 設定視窗 ==================== -->
-  <div id="ai-settings-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+  <!-- ==================== 真人協助 ==================== -->
+  <div id="referral-modal" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h3 class="text-lg font-bold text-slate-900">AI 設定（Google Gemini）</h3>
-          <p class="text-xs text-slate-500 mt-1">沒有金鑰時使用範例資料與關鍵字比對；輸入金鑰後，合約健檢與對話截圖改由 AI 即時分析。</p>
+          <h3 class="text-lg font-bold">找真人協助</h3>
+          <p class="text-xs text-slate-500 mt-0.5">金額高、已涉訟或跨國案件，建議找專業人士。</p>
         </div>
-        <button type="button" onclick="closeAISettings()" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeReferralModal()" class="text-slate-400 hover:text-slate-700 p-1" aria-label="關閉"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <ul class="space-y-2.5 text-sm">
+        <li class="p-3.5 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-[#1E3A8A]">法律扶助基金會</strong>
+            <span class="text-xs font-semibold text-slate-600">412-8518</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1">免費法律諮詢；符合資格可申請律師協助。</p>
+        </li>
+        <li class="p-3.5 rounded-xl border border-slate-200">
+          <strong class="text-[#1E3A8A]">鄉鎮市區調解委員會</strong>
+          <p class="text-xs text-slate-600 mt-1">免費調解，不需請律師；可帶時間軸當佐證。</p>
+        </li>
+        <li class="p-3.5 rounded-xl border border-slate-200">
+          <strong class="text-[#1E3A8A]">律師諮詢</strong>
+          <span class="text-xs text-slate-500">（合作律師規劃中）</span>
+          <p class="text-xs text-slate-600 mt-1">可帶健檢結果去諮詢，節省整理案情的時間。</p>
+        </li>
+      </ul>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeReferralModal()" class="btn btn-primary">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AI 設定 ==================== -->
+  <div id="ai-settings-modal" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-bold">AI 設定</h3>
+          <p class="text-xs text-slate-500 mt-0.5">輸入 Google Gemini 金鑰後，改由 AI 即時分析。</p>
+        </div>
+        <button type="button" onclick="closeAISettings()" class="text-slate-400 hover:text-slate-700 p-1" aria-label="關閉"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1.5">Gemini API 金鑰</label>
-        <input type="password" id="ai-key-input" autocomplete="off" placeholder="貼上從 Google AI Studio 取得的金鑰" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-[#1E3A8A]">
-        <p class="text-[11px] text-slate-500 mt-1">金鑰只存在這台電腦的瀏覽器，不會寫進網頁程式碼或 GitHub。</p>
+        <label class="label" for="ai-key-input">Gemini API 金鑰</label>
+        <input type="password" id="ai-key-input" autocomplete="off" class="input" placeholder="從 Google AI Studio 取得">
+        <p class="text-[11px] text-slate-500 mt-1">只存在這台電腦的瀏覽器，不會上傳。</p>
       </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1.5">模型名稱</label>
-        <input type="text" id="ai-model-input" placeholder="gemini-flash-latest" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-[#1E3A8A]">
-        <p class="text-[11px] text-slate-500 mt-1">預設 gemini-flash-latest 會自動使用最新的 Flash 模型；若出錯可改成 AI Studio 列出的模型名稱。</p>
+      <div class="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-slate-800">
+        <strong>請只用範例或去識別化的資料。</strong>Gemini 免費版的輸入可能被 Google 用於改進產品。
       </div>
-      <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-[11px] text-amber-950 leading-relaxed">
-        <strong>隱私提醒：</strong>Gemini 免費額度的輸入內容可能被 Google 用於改進產品。示範時請只使用範例或已去識別化的合約與截圖，不要上傳真實個資。正式上線應改用付費方案或自有後端。
-      </div>
+      <details class="text-xs text-slate-600">
+        <summary>進階：模型名稱</summary>
+        <input type="text" id="ai-model-input" class="input mt-2" placeholder="gemini-flash-latest">
+        <p class="text-[11px] text-slate-500 mt-1">預設自動使用最新 Flash 模型；出錯時可改成 AI Studio 列出的名稱。</p>
+      </details>
       <div id="ai-test-result" class="text-xs"></div>
-      <div class="flex flex-wrap justify-between gap-2 pt-1">
-        <button type="button" onclick="clearAISettings()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">清除金鑰</button>
+      <div class="flex flex-wrap justify-between gap-2">
+        <button type="button" onclick="clearAISettings()" class="text-xs text-slate-500 hover:text-slate-900">清除金鑰</button>
         <div class="flex gap-2">
-          <button type="button" onclick="testAISettings()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 transition">測試連線</button>
-          <button type="button" onclick="saveAISettings()" class="px-4 py-2 rounded-xl bg-[#1E3A8A] text-white text-xs font-bold hover:bg-blue-800 transition">儲存</button>
+          <button type="button" onclick="testAISettings()" class="btn btn-ghost">測試連線</button>
+          <button type="button" onclick="saveAISettings()" class="btn btn-primary">儲存</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 系統提示訊息框 (Toast) ==================== -->
+  <!-- ==================== 提示訊息 ==================== -->
   <div id="toast" class="fixed bottom-16 md:bottom-6 right-6 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
-    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-    <span id="toast-msg">已完成操作！</span>
+    <i data-lucide="check-circle" class="w-4 h-4 text-[#F59E0B]"></i>
+    <span id="toast-msg"></span>
   </div>
 
   <script>
     // 安全的圖示初始化輔助函式
+    // 圖示：只內建頁面用到的 Lucide 圖示（ISC 授權），不需連網載入
+    const ICONS = {"alert-triangle":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"briefcase":[["path",{"d":"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"}],["rect",{"width":"20","height":"14","x":"2","y":"6","rx":"2"}]],"check-circle":[["path",{"d":"M21.801 10A10 10 0 1 1 17 3.335"}],["path",{"d":"m9 11 3 3L22 4"}]],"check-circle-2":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m16 9-5.5 5.5L8 12"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-up":[["path",{"d":"m18 15-6-6-6 6"}]],"clock":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 6v6l4 2"}]],"compass":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"file-search":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["circle",{"cx":"11.5","cy":"14.5","r":"2.5"}],["path",{"d":"M13.3 16.3 15 18"}]],"file-signature":[["path",{"d":"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"}],["path",{"d":"M14.487 7.858A1 1 0 0 1 14 7V2"}],["path",{"d":"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"}],["path",{"d":"M8 18h1"}]],"file-text":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"git-branch":[["path",{"d":"M15 6a9 9 0 0 0-9 9V3"}],["circle",{"cx":"18","cy":"6","r":"3"}],["circle",{"cx":"6","cy":"18","r":"3"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"images":[["path",{"d":"m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"}],["path",{"d":"M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"}],["circle",{"cx":"13","cy":"7","r":"1","fill":"currentColor"}],["rect",{"x":"8","y":"2","width":"14","height":"14","rx":"2"}]],"life-buoy":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m4.93 4.93 4.24 4.24"}],["path",{"d":"m14.83 9.17 4.24-4.24"}],["path",{"d":"m14.83 14.83 4.24 4.24"}],["path",{"d":"m9.17 14.83-4.24 4.24"}],["circle",{"cx":"12","cy":"12","r":"4"}]],"list-checks":[["path",{"d":"M13 5h8"}],["path",{"d":"M13 12h8"}],["path",{"d":"M13 19h8"}],["path",{"d":"m3 17 2 2 4-4"}],["path",{"d":"m3 7 2 2 4-4"}]],"list-ordered":[["path",{"d":"M11 5h10"}],["path",{"d":"M11 12h10"}],["path",{"d":"M11 19h10"}],["path",{"d":"M4 4h1v5"}],["path",{"d":"M4 9h2"}],["path",{"d":"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"}]],"loader-2":[["path",{"d":"M21 12a9 9 0 1 1-6.219-8.56"}]],"message-circle":[["path",{"d":"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"}]],"message-square-text":[["path",{"d":"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"}],["path",{"d":"M7 11h10"}],["path",{"d":"M7 15h6"}],["path",{"d":"M7 7h8"}]],"printer":[["path",{"d":"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"}],["path",{"d":"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"}],["rect",{"x":"6","y":"14","width":"12","height":"8","rx":"1"}]],"scale":[["path",{"d":"M12 3v18"}],["path",{"d":"m19 8 3 8a5 5 0 0 1-6 0zV7"}],["path",{"d":"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"}],["path",{"d":"m5 8 3 8a5 5 0 0 1-6 0zV7"}],["path",{"d":"M7 21h10"}]],"settings":[["path",{"d":"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"shield-check":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"sparkles":[["path",{"d":"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"}],["path",{"d":"M20 2v4"}],["path",{"d":"M22 4h-4"}],["circle",{"cx":"4","cy":"20","r":"2"}]],"upload-cloud":[["path",{"d":"M12 13v8"}],["path",{"d":"M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"}],["path",{"d":"m9 16 3-3 3 3"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]};
     function refreshIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
+      const ns = 'http://www.w3.org/2000/svg';
+      document.querySelectorAll('i[data-lucide]').forEach(el => {
+        const nodes = ICONS[el.getAttribute('data-lucide')];
+        if (!nodes) return;
+        const svg = document.createElementNS(ns, 'svg');
+        const attrs = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+          'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
+        Object.entries(attrs).forEach(([k, v]) => svg.setAttribute(k, v));
+        svg.setAttribute('class', `lucide ${el.getAttribute('class') || ''}`.trim());
+        nodes.forEach(([tag, a]) => {
+          const child = document.createElementNS(ns, tag);
+          Object.entries(a).forEach(([k, v]) => child.setAttribute(k, v));
+          svg.appendChild(child);
+        });
+        el.replaceWith(svg);
+      });
     }
 
     // 跨環境剪貼簿複製輔助函式（支援 iframe 與本地開啟）
@@ -1116,7 +800,7 @@ ${riskList}
 2. text 欄位保留條款原文，但必須把姓名、身分證字號、電話、Email、地址、銀行帳號改成「[已遮罩]」。
 3. 為每一條判斷風險等級 level：high、mid、low，或 unknown（風險庫與法條都沒有可依據的內容時，一律用 unknown，不要猜）。
 4. law_ids 只能填上方方括號內的代號（例如「著作權法第36條」），沒有依據時填空陣列。
-5. issue 用白話說明對創作者的影響；suggestion 給具體改寫方向；script 給一段溫和、雙贏的協商話術（unknown 與 low 可留空字串）。
+5. issue 用白話說明對創作者的影響（40 字內）；suggestion 給具體改寫方向（40 字內）；script 給一段溫和、雙贏的協商話術（80 字內；unknown 與 low 可留空字串）。
 6. escalate：若涉及金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事問題，設為 true 並在 escalate_reason 說明。
 7. 你提供的是法律資訊，不是法律意見，不要寫「保證勝訴」之類的結論。
 8. 全部使用繁體中文。
@@ -1139,7 +823,7 @@ ${riskList}
         let issue = escapeHTML(c.issue || '');
         if ((level === 'high' || level === 'mid') && ok.length === 0) {
           level = 'unknown';
-          issue += '（AI 認為此條可能有風險，但沒有可驗證的法條依據，因此不給等級，請人工確認。）';
+          issue += '（找不到可驗證的法條，請人工確認）';
         }
         return {
           id: `ai-${idx}`,
@@ -1169,7 +853,7 @@ ${riskList}
 
     async function runAIContractAnalysis(title, { text, file }) {
       const cards = document.getElementById('risk-cards-container');
-      cards.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-sm text-slate-600 flex items-center gap-3">
+      cards.innerHTML = `<div class="card p-6 text-sm text-slate-600 flex items-center gap-3">
         <i data-lucide="loader-2" class="w-5 h-5 animate-spin text-[#1E3A8A]"></i>
         AI 正在檢索法條與條款風險庫並逐條分析，約需 10–60 秒…</div>`;
       refreshIcons();
@@ -1200,8 +884,8 @@ ${riskList}
         if (typeof maybeEscalate === 'function') maybeEscalate(!!result.escalate, result.escalate_reason || '');
         showToast('AI 健檢完成！');
       } catch (err) {
-        cards.innerHTML = `<div class="bg-rose-50 rounded-2xl p-5 border border-rose-200 text-sm text-rose-800">
-          AI 分析失敗：${escapeHTML(err.message)}<br><span class="text-xs text-rose-600">請確認金鑰與模型名稱是否正確（右上角「AI 設定」），或改用範例資料。</span></div>`;
+        cards.innerHTML = `<div class="card !bg-orange-50 !border-orange-200 p-5 text-sm text-slate-800">
+          AI 分析失敗：${escapeHTML(err.message)}<br><span class="text-xs text-slate-600">請確認金鑰與模型名稱是否正確（右上角「AI 設定」），或改用範例資料。</span></div>`;
         showToast('AI 分析失敗');
       }
     }
@@ -1230,9 +914,9 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
 
     const STAGE_STYLE = {
       quote:   { label: '報價／合作條件', color: 'bg-[#1E3A8A]', textColor: 'text-[#1E3A8A]', boxClass: 'bg-slate-50 border-slate-200', note: null },
-      agree:   { label: '業主同意（契約成立）', color: 'bg-[#16A34A]', textColor: 'text-[#16A34A]', boxClass: 'bg-emerald-50/70 border-emerald-200', note: '✓ 法律意義：雙方對工作內容與報酬意思表示一致，契約即可成立（民法第 153 條）。' },
+      agree:   { label: '業主同意（契約成立）', color: 'bg-[#1E3A8A]', textColor: 'text-[#1E3A8A]', boxClass: 'bg-blue-50 border-blue-200', note: '✓ 法律意義：雙方對工作內容與報酬意思表示一致，契約即可成立（民法第 153 條）。' },
       deliver: { label: '正式交稿', color: 'bg-[#1E3A8A]', textColor: 'text-[#1E3A8A]', boxClass: 'bg-slate-50 border-slate-200', note: null },
-      demand:  { label: '催款未果', color: 'bg-[#DC2626]', textColor: 'text-[#DC2626]', boxClass: 'bg-rose-50/70 border-rose-200', note: null },
+      demand:  { label: '催款未果', color: 'bg-[#C2410C]', textColor: 'text-[#C2410C]', boxClass: 'bg-orange-50 border-orange-200', note: null },
       other:   { label: '其他對話', color: 'bg-slate-400', textColor: 'text-slate-600', boxClass: 'bg-slate-50 border-slate-200', note: null }
     };
 
@@ -1283,7 +967,7 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
         if (typeof maybeEscalate === 'function') maybeEscalate(!!r.escalate || (r.amount && Number(r.amount) > 100000), r.escalate_reason || '');
         showToast('AI 已整理證據時間軸與存證信函草稿！');
       } catch (err) {
-        timeline.innerHTML = `<div class="pl-6 text-sm text-rose-700">AI 分析失敗：${escapeHTML(err.message)}</div>`;
+        timeline.innerHTML = `<div class="pl-6 text-sm text-[#C2410C]">AI 分析失敗：${escapeHTML(err.message)}</div>`;
         showToast('AI 分析失敗');
       }
     }
@@ -1308,7 +992,7 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
     }
 
     // ---------- 首頁意圖分流 ----------
-    const INTENT_LABEL = { audit: '合約風險健檢', generator: '合約範本產生', dispute: '糾紛處理導航', startup: '女性與一人創業包' };
+    const INTENT_LABEL = { audit: '合約健檢', generator: '合約範本', dispute: '糾紛導航', startup: '創業準備' };
 
     function ruleIntent(text) {
       if (/拖欠|欠款|沒付|不付|催款|已讀不回|存證|調解|支付命令|盜用|糾紛/.test(text)) return 'dispute';
@@ -1345,8 +1029,11 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       const rule = ruleEscalation(text);
       maybeEscalate(rule.escalate, rule.reason);
       switchTab(intent);
-      showToast(`已分流到「${INTENT_LABEL[intent]}」`);
       out.textContent = `判斷結果（${via}）：${INTENT_LABEL[intent]}${reason ? '｜' + reason : ''}`;
+      // 跳到目標頁後，在頁面頂端顯示判斷結果與理由
+      document.getElementById('intent-banner-text').textContent =
+        `${via === 'AI' ? 'AI 判斷' : '系統判斷'}：適合用「${INTENT_LABEL[intent]}」${reason ? '。' + reason : ''}`;
+      document.getElementById('intent-banner').classList.remove('hidden');
     }
 
     // ---------- AI 設定視窗 ----------
@@ -1354,11 +1041,11 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       const badge = document.getElementById('ai-status-badge');
       if (!badge) return;
       if (hasAI()) {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 hover:bg-emerald-100 transition';
-        badge.innerHTML = '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI 模式：Gemini 已設定';
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-[#1E3A8A] font-semibold border border-blue-200 hover:bg-blue-100 transition';
+        badge.innerHTML = '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i>AI 模式';
       } else {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-300 hover:bg-amber-100 transition';
-        badge.innerHTML = '<i data-lucide="settings" class="w-3.5 h-3.5"></i> 範例模式（點此設定 AI 金鑰）';
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-slate-800 font-semibold border border-amber-300 hover:bg-amber-100 transition';
+        badge.innerHTML = '<i data-lucide="settings" class="w-3.5 h-3.5"></i>範例模式・設定 AI';
       }
       refreshIcons();
     }
@@ -1400,10 +1087,10 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       out.textContent = '測試中…';
       try {
         await callGemini([{ text: '請回傳 {"ok":true}' }], '只輸出 JSON。');
-        out.className = 'text-xs text-emerald-700 font-semibold';
+        out.className = 'text-xs text-[#1E3A8A] font-semibold';
         out.textContent = '✓ 連線成功，可以按「儲存」。';
       } catch (err) {
-        out.className = 'text-xs text-rose-700 font-semibold';
+        out.className = 'text-xs text-[#C2410C] font-semibold';
         out.textContent = '✗ 連線失敗：' + err.message;
       } finally {
         aiSettings = prev;
@@ -1517,13 +1204,13 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       if (mode === 'file') {
         fileZone.classList.remove('hidden');
         textZone.classList.add('hidden');
-        btnFile.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-[#1E3A8A] border border-blue-200 transition';
-        btnText.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
+        btnFile.className = 'seg seg-active';
+        btnText.className = 'seg';
       } else {
         fileZone.classList.add('hidden');
         textZone.classList.remove('hidden');
-        btnText.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-[#1E3A8A] border border-blue-200 transition';
-        btnFile.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
+        btnText.className = 'seg seg-active';
+        btnFile.className = 'seg';
       }
     }
 
@@ -1711,10 +1398,10 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
             level: 'unknown',
             badge: '無法判斷',
             text: maskedP,
-            issue: '此段落未比對到條款風險庫中的已知風險類型。這不代表沒有風險，建議自行確認或洽詢專業人士。',
+            issue: '沒有比對到已知的風險類型，但不代表沒有風險，請自行確認。',
             law: '',
             lawDetail: '',
-            suggestion: '建議核對雙方名稱、日期與金額是否正確；若條文涉及權利讓與、賠償或付款，請進一步確認。',
+            suggestion: '核對名稱、日期、金額；涉及讓與、賠償或付款時要特別注意。',
             script: ''
           });
         }
@@ -1765,73 +1452,40 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         p.onclick = () => highlightClause(clause.id);
         contractBody.appendChild(p);
 
-        // 右側固定五欄位結構化輸出卡片
+        // 右側結果卡片：等級、問題、建議一眼看到；法條與話術收合
         const badgeColor = clause.level === 'high'
-          ? 'bg-red-100 text-[#DC2626] border-red-200'
-          : (clause.level === 'mid' ? 'bg-orange-100 text-[#EA580C] border-orange-200'
-          : (clause.level === 'low' ? 'bg-emerald-100 text-[#16A34A] border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-300'));
+          ? 'bg-[#C2410C] text-white'
+          : (clause.level === 'mid' ? 'bg-[#F59E0B] text-slate-900'
+          : (clause.level === 'low' ? 'bg-blue-100 text-[#1E3A8A]' : 'bg-slate-200 text-slate-600'));
 
         currentScripts[clause.id] = clause.scriptRaw != null ? clause.scriptRaw : clause.script;
 
         const card = document.createElement('div');
         card.id = `card-${clause.id}`;
-        card.className = 'bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3.5 transition-all';
+        card.className = 'card p-4 space-y-2.5 transition-all';
         card.innerHTML = `
-          <!-- 欄位 1：風險等級徽章 -->
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeColor}">
-                1. [${clause.badge}]
-              </span>
-              <span class="text-xs text-slate-400 font-medium">條款健檢項目 #${index + 1}</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold ${badgeColor}">${clause.badge}</span>
+              <span class="text-xs text-slate-400">第 ${index + 1} 段</span>
             </div>
-            <button type="button" onclick="highlightClause('${clause.id}')" class="text-xs text-[#1E3A8A] hover:underline font-semibold">
-              定位左側原文 ↖
-            </button>
+            <button type="button" onclick="highlightClause('${clause.id}')" class="text-xs text-[#1E3A8A] hover:underline">對照原文</button>
           </div>
-
-          <!-- 欄位 2：問題說明（白話翻譯） -->
-          <div>
-            <div class="text-xs font-bold text-slate-500 mb-1">2. 問題說明（白話翻譯）</div>
-            <p class="text-sm text-slate-800 leading-relaxed">${clause.issue}</p>
-          </div>
-
-          <!-- 欄位 3：法條依據（可點擊展開原文 + 驗證勾勾） -->
-          ${clause.law ? `<div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-xs font-bold text-[#1E3A8A] flex items-center gap-1.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#16A34A] shrink-0"></i>
-                <span>3. 法條依據：${clause.law}</span>
-              </div>
-              <button type="button" onclick="toggleLawDetail('law-detail-${clause.id}', this)" class="text-[11px] text-[#1E3A8A] bg-white hover:bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 font-semibold transition flex items-center gap-1">
-                <span>展開法條原文</span>
-                <i data-lucide="chevron-down" class="w-3 h-3"></i>
-              </button>
+          <ul class="text-sm text-slate-800 space-y-1.5">
+            <li><strong class="text-slate-500 font-semibold">問題：</strong>${clause.issue}</li>
+            ${clause.suggestion ? `<li><strong class="text-slate-500 font-semibold">建議：</strong>${clause.suggestion}</li>` : ''}
+          </ul>
+          ${clause.law ? `<details class="text-xs">
+            <summary class="text-[#1E3A8A] font-semibold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>法條依據：${clause.law}</summary>
+            <div class="mt-2 p-3 rounded-lg bg-slate-50 text-slate-600 leading-relaxed">${clause.lawDetail}</div>
+          </details>` : `<p class="text-xs text-slate-400">法條依據：無可驗證的法條，不提供。</p>`}
+          ${clause.script ? `<details class="text-xs">
+            <summary class="text-[#1E3A8A] font-semibold"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>協商話術</summary>
+            <div class="mt-2 p-3 rounded-lg bg-amber-50 border border-amber-200">
+              <p class="text-slate-800 leading-relaxed">${clause.script}</p>
+              <button type="button" onclick="copyScript('${clause.id}')" class="btn btn-ghost !py-1 !px-2.5 !text-xs mt-2"><i data-lucide="copy" class="w-3 h-3"></i>複製話術</button>
             </div>
-            <div id="law-detail-${clause.id}" class="hidden mt-2.5 pt-2.5 border-t border-slate-200/80 text-xs text-slate-600 leading-relaxed">
-              ${clause.lawDetail}
-            </div>
-          </div>` : `<div class="bg-slate-50 rounded-xl p-3.5 border border-dashed border-slate-300 text-xs text-slate-500">3. 法條依據：檢索資料中沒有對應依據，因此不提供法條。</div>`}
-
-          <!-- 欄位 4：修改建議 -->
-          <div class="${clause.suggestion ? '' : 'hidden'}">
-            <div class="text-xs font-bold text-slate-500 mb-1">4. 修改建議</div>
-            <p class="text-sm text-slate-800 font-medium leading-relaxed">${clause.suggestion}</p>
-          </div>
-
-          <!-- 欄位 5：溫和協商話術（附一鍵複製按鈕） -->
-          ${clause.script ? `<div class="bg-amber-50/80 rounded-xl p-3.5 border border-amber-200">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
-                <i data-lucide="message-circle-heart" class="w-4 h-4 text-[#F59E0B] shrink-0"></i>
-                <span>5. 溫和協商話術（人保有決定權）</span>
-              </span>
-              <button type="button" onclick="copyScript('${clause.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold transition flex items-center gap-1 shrink-0 shadow-sm">
-                <i data-lucide="copy" class="w-3 h-3"></i> 一鍵複製
-              </button>
-            </div>
-            <p class="text-xs text-slate-800 leading-relaxed">${clause.script}</p>
-          </div>` : ''}
+          </details>` : ''}
         `;
         cardsContainer.appendChild(card);
       });
@@ -1873,7 +1527,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
     // 3. 糾紛處理導航：對話截圖上傳預覽與時間軸生成
     // ==============================================================
     const defaultDisputeData = {
-      label: "目前載入範例：插畫家小晴遭拖欠款項 LINE 對話截圖（共 4 張）",
+      label: "範例：插畫家小晴被拖欠款項（4 張截圖）",
       screenshots: [
         { name: "LINE_0810_報價.png", tag: "節點 1：報價", time: "2026/08/10", imgUrl: null },
         { name: "LINE_0810_業主同意.png", tag: "節點 2：業主同意", time: "2026/08/10", imgUrl: null },
@@ -1890,9 +1544,9 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
           note: null
         },
         {
-          color: "bg-[#16A34A]",
-          textColor: "text-[#16A34A]",
-          boxClass: "bg-emerald-50/70 border-emerald-200",
+          color: "bg-[#1E3A8A]",
+          textColor: "text-[#1E3A8A]",
+          boxClass: "bg-blue-50 border-blue-200",
           title: "2026/08/10 15:05｜節點 2：業主同意（契約成立）",
           content: "<strong>業主（行銷窗口）：</strong>「OK 沒問題，價格可以，那就麻煩你了！」",
           note: "✓ 法律意義：雙方對標的與報酬達成合意，承攬契約正式成立（民法第 153 條、第 490 條）。"
@@ -1906,9 +1560,9 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
           note: null
         },
         {
-          color: "bg-[#DC2626]",
-          textColor: "text-[#DC2626]",
-          boxClass: "bg-rose-50/70 border-rose-200",
+          color: "bg-[#C2410C]",
+          textColor: "text-[#C2410C]",
+          boxClass: "bg-orange-50 border-orange-200",
           title: "2026/11/20 11:10｜節點 4：催款未果",
           content: "<strong>小晴：</strong>「請問 8 月插畫案款項何時能匯款呢？已過三個月了。」（業主已讀不回）",
           note: null
@@ -1926,13 +1580,13 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       if (mode === 'image') {
         imgZone.classList.remove('hidden');
         textZone.classList.add('hidden');
-        btnImg.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-[#1E3A8A] border border-blue-200 transition';
-        btnText.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
+        btnImg.className = 'seg seg-active';
+        btnText.className = 'seg';
       } else {
         imgZone.classList.add('hidden');
         textZone.classList.remove('hidden');
-        btnText.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-[#1E3A8A] border border-blue-200 transition';
-        btnImg.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
+        btnText.className = 'seg seg-active';
+        btnImg.className = 'seg';
       }
     }
 
@@ -1997,12 +1651,12 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         if (line.includes('報價') || /\d\s*元/.test(line)) {
           tag = "節點 1：報價與合作條件";
         } else if (/款項|匯款|付款|催|請款/.test(line)) {
-          color = "bg-[#DC2626]"; textColor = "text-[#DC2626]"; boxClass = "bg-rose-50/70 border-rose-200";
+          color = "bg-[#C2410C]"; textColor = "text-[#C2410C]"; boxClass = "bg-orange-50 border-orange-200";
           tag = "節點 4：催款未果";
         } else if (/交稿|交付|完稿|檔案/.test(line)) {
           tag = "節點 3：正式交稿";
         } else if (/同意|沒問題|OK|ok|可以|[：:]\s*好/.test(line)) {
-          color = "bg-[#16A34A]"; textColor = "text-[#16A34A]"; boxClass = "bg-emerald-50/70 border-emerald-200";
+          color = "bg-[#1E3A8A]"; textColor = "text-[#1E3A8A]"; boxClass = "bg-blue-50 border-blue-200";
           tag = "節點 2：業主同意（契約成立）";
           note = "✓ 法律意義：依民法第 153 條，雙方意思表示一致，契約即可成立。";
         }
@@ -2046,7 +1700,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         thumbContainer.classList.remove('hidden');
         data.screenshots.forEach(s => {
           const card = document.createElement('div');
-          card.className = 'rounded-xl border border-slate-200 bg-slate-50 p-2.5 flex flex-col gap-1.5 shadow-sm';
+          card.className = 'rounded-lg border border-slate-200 bg-slate-50 p-2 flex flex-col gap-1';
           if (s.imgUrl) {
             card.innerHTML = `
               <img src="${s.imgUrl}" alt="${escapeHTML(s.name)}" class="w-full h-24 object-cover rounded-lg border border-slate-200">
@@ -2077,7 +1731,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
           <div class="text-xs font-bold ${node.textColor}">${escapeHTML(node.title)}</div>
           <div class="mt-1.5 p-3.5 rounded-xl border ${node.boxClass} text-xs text-slate-700 leading-relaxed">
             ${node.content}
-            ${node.note ? `<div class="mt-2 pt-1.5 border-t border-emerald-200/70 text-[11px] text-[#16A34A] font-semibold">${node.note}</div>` : ''}
+            ${node.note ? `<div class="mt-2 pt-1.5 border-t border-blue-200 text-[11px] text-[#1E3A8A] font-semibold">${node.note}</div>` : ''}
           </div>
         `;
         timelineContainer.appendChild(div);
@@ -2165,6 +1819,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
     // 5. 全站分頁切換與轉介視窗控制
     // ==============================================================
     function switchTab(tabId) {
+      document.getElementById('intent-banner').classList.add('hidden');
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       const targetTab = document.getElementById('tab-' + tabId);
       if (targetTab) {
@@ -2173,12 +1828,12 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
 
       // 更新桌面版側邊欄狀態
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('bg-blue-800/90', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-white/15', 'text-white');
         btn.classList.add('text-blue-100');
       });
       const activeBtn = document.getElementById('nav-' + tabId);
       if (activeBtn) {
-        activeBtn.classList.add('bg-blue-800/90', 'text-white', 'shadow-sm');
+        activeBtn.classList.add('bg-white/15', 'text-white');
         activeBtn.classList.remove('text-blue-100');
       }
 
@@ -2213,5 +1868,6 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       refreshIcons();
     });
   </script>
+
 </body>
 </html>
