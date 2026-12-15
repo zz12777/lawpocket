@@ -177,7 +177,7 @@
           <p class="text-blue-100 text-sm sm:text-base mt-2">給創作者、自由工作者與一人公司的 AI 法務助理。</p>
           <div class="mt-5 flex flex-wrap gap-2">
             <button type="button" onclick="switchTab('audit')" class="btn btn-accent"><i data-lucide="file-search" class="w-4 h-4"></i>檢查合約</button>
-            <button type="button" onclick="switchTab('dispute')" class="btn bg-white/15 text-white hover:bg-white/25"><i data-lucide="compass" class="w-4 h-4"></i>處理糾紛</button>
+            <button type="button" onclick="switchTab('dispute')" class="btn btn-accent"><i data-lucide="compass" class="w-4 h-4"></i>處理糾紛</button>
           </div>
         </div>
 
@@ -233,7 +233,7 @@
             <li><strong>知道界線：</strong>金額高、已涉訟、跨國或刑事案件，會主動建議找法扶或律師。</li>
             <li><strong>保護個資：</strong>貼上的文字會先遮罩身分證、手機、Email、帳號；本站不儲存檔案。</li>
           </ul>
-          <p class="mt-3 text-xs text-slate-500">知識庫：法條（取自全國法規資料庫）＋創作者條款風險庫；判決摘要建置中。</p>
+          <p class="mt-3 text-xs text-slate-500">知識庫：法條（取自全國法規資料庫）＋創作者條款風險庫。</p>
         </details>
       </section>
 
@@ -584,14 +584,6 @@
               <li>保留 Prompt、草稿與人工修改紀錄，證明你的創作貢獻。</li>
               <li>確認 AI 工具的服務條款允許商業使用。</li>
               <li>客戶的資料不要直接丟進免費 AI 工具；先去識別化，並確認合約的保密約定。</li>
-            </ul>
-          </details>
-
-          <details id="loc-startup-form" class="card p-5">
-            <summary>個人接案、行號還是公司？<span class="text-xs font-normal text-slate-400 ml-1">（規劃中）</span></summary>
-            <ul class="mt-3 text-sm text-slate-600 space-y-1.5 list-disc pl-5">
-              <li>三種型態的責任、稅務與記帳方式不同。</li>
-              <li>LawPocket 規劃提供比較說明，並轉介會計師；目前請先洽詢會計師或政府創業諮詢窗口。</li>
             </ul>
           </details>
 
@@ -1204,9 +1196,11 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       if (hasAI()) {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-[#1E3A8A] font-semibold border border-blue-200 hover:bg-blue-100 transition';
         badge.innerHTML = '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i>AI 模式';
+        badge.title = '已輸入 AI 金鑰，點此修改設定';
       } else {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-slate-800 font-semibold border border-amber-300 hover:bg-amber-100 transition';
-        badge.innerHTML = '<i data-lucide="settings" class="w-3.5 h-3.5"></i>範例模式・設定 AI';
+        badge.innerHTML = '<i data-lucide="settings" class="w-3.5 h-3.5"></i>範例模式';
+        badge.title = '尚未輸入 AI 金鑰，點此設定';
       }
       refreshIcons();
     }
