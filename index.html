@@ -241,7 +241,6 @@
       <section id="tab-audit" class="tab-content hidden space-y-5">
         <div>
           <h2 class="text-2xl font-bold">合約健檢</h2>
-          <p class="text-sm text-slate-600 mt-1">上傳或貼上合約，逐條標出風險、法條與修改建議。</p>
         </div>
 
         <div class="card p-5 space-y-4">
@@ -277,7 +276,7 @@
                 </div>
                 <div class="min-w-0">
                   <div class="text-sm font-bold truncate" id="uploaded-contract-name">合約文件.pdf</div>
-                  <p class="text-xs text-slate-600 truncate" id="uploaded-contract-meta"></p>
+                  <p class="hidden" id="uploaded-contract-meta"></p>
                 </div>
               </div>
               <button type="button" onclick="clearUploadedContract()" class="text-xs text-slate-500 hover:text-slate-900 shrink-0">移除</button>
@@ -301,8 +300,8 @@
           </details>
         </div>
 
-        <!-- 健檢結果 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- 健檢結果：上傳、貼上或點範例後才顯示 -->
+        <div id="audit-results" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="lg:col-span-5 card overflow-hidden lg:sticky lg:top-6">
             <!-- 手機版：原文預設收合，點標題展開；電腦版：一律展開 -->
             <button type="button" onclick="toggleContractBody()" class="w-full px-4 py-3 bg-slate-50 flex items-center justify-between gap-2 text-left lg:cursor-default">
@@ -474,7 +473,7 @@
           </details>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+        <div id="dispute-results" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
           <div class="card p-5">
             <h3 class="font-bold mb-4 flex items-center gap-2"><i data-lucide="list-ordered" class="w-4 h-4 text-[#1E3A8A]"></i>證據時間軸</h3>
             <div id="timeline-nodes-container" class="relative border-l-2 border-blue-100 ml-2 space-y-5 pb-1"></div>
@@ -953,24 +952,52 @@
       return m || DEFAULT_MODEL;
     }
 
+    function setAIProgress(msg) {
+      document.querySelectorAll('.ai-progress').forEach(el => { el.textContent = msg; });
+    }
+
+    // 把 Google 的英文錯誤轉成使用者看得懂的說明
+    function friendlyAIError(status, msg) {
+      const m = msg.toLowerCase();
+      if (status === 503 || status === 500 || m.includes('high demand') || m.includes('overloaded'))
+        return 'AI 服務目前太忙（Google 端暫時過載），已自動重試 3 次仍未成功。請過幾分鐘再試一次。';
+      if (status === 429 || m.includes('quota') || m.includes('exhausted'))
+        return '已達免費額度的使用上限（每分鐘或每天的次數）。請稍等一下再試，或明天再試。';
+      if (m.includes('api key not valid') || m.includes('api_key_invalid') || status === 401 || status === 403)
+        return '金鑰無效或沒有權限，請到右上角「AI 設定」重新貼上金鑰。';
+      if (m.includes('model') && (m.includes('not found') || m.includes('no longer available') || m.includes('format')))
+        return `模型名稱無法使用，請到「AI 設定」→「進階：模型名稱」清空（使用預設）後再試。原始訊息：${msg}`;
+      return msg || `HTTP ${status}`;
+    }
+
     // ---------- 呼叫 Gemini ----------
     async function callGemini(parts, systemText) {
       const model = cleanModelName(aiSettings.model);
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': aiSettings.apiKey.trim() },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemText }] },
-          contents: [{ role: 'user', parts }],
-          generationConfig: { responseMimeType: 'application/json' }
-        })
+      const body = JSON.stringify({
+        systemInstruction: { parts: [{ text: systemText }] },
+        contents: [{ role: 'user', parts }],
+        generationConfig: { responseMimeType: 'application/json' }
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        const msg = (data.error && data.error.message) || `HTTP ${res.status}`;
-        throw new Error(msg);
+      // Google 端暫時忙碌（503／500）或每分鐘次數用完（429）時，自動等待後重試
+      const waits = [3, 8, 15];
+      let res, data;
+      for (let attempt = 0; ; attempt++) {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': aiSettings.apiKey.trim() },
+          body
+        });
+        data = await res.json().catch(() => ({}));
+        const retryable = res.status === 503 || res.status === 500 || res.status === 429;
+        if (res.ok || !retryable || attempt >= waits.length) break;
+        for (let sec = waits[attempt]; sec > 0; sec--) {
+          setAIProgress(`AI 服務目前忙碌，${sec} 秒後自動重試（第 ${attempt + 1}／${waits.length} 次）…`);
+          await new Promise(r => setTimeout(r, 1000));
+        }
+        setAIProgress('重新送出中…');
       }
+      if (!res.ok) throw new Error(friendlyAIError(res.status, (data.error && data.error.message) || ''));
       // 記下實際模型版本與 token 用量，給「分析資訊」與用量紀錄使用
       lastAIMeta = { model: data.modelVersion || model, usage: data.usageMetadata || null };
       const cand = data.candidates && data.candidates[0];
@@ -1066,9 +1093,13 @@ ${riskList}
 
     async function runAIContractAnalysis(title, { text, file }) {
       const cards = document.getElementById('risk-cards-container');
+      document.getElementById('audit-results').classList.remove('hidden');
+      document.getElementById('contract-title').textContent = title;
+      document.getElementById('contract-body').innerHTML = '<p class="text-xs text-slate-400">分析完成後顯示原文</p>';
+      ['count-high', 'count-mid', 'count-low'].forEach(id => { document.getElementById(id).textContent = '–'; });
       cards.innerHTML = `<div class="card p-6 text-sm text-slate-600 flex items-center gap-3">
         <i data-lucide="loader-2" class="w-5 h-5 animate-spin text-[#1E3A8A]"></i>
-        AI 正在檢索法條與條款風險庫並逐條分析，約需 10–60 秒…</div>`;
+        <span class="ai-progress">AI 正在檢索法條與條款風險庫並逐條分析，約需 10–60 秒…</span></div>`;
       refreshIcons();
       const started = performance.now();
       try {
@@ -1100,7 +1131,7 @@ ${riskList}
         showToast('AI 健檢完成！');
       } catch (err) {
         cards.innerHTML = `<div class="card !bg-orange-50 !border-orange-200 p-5 text-sm text-slate-800">
-          AI 分析失敗：${escapeHTML(err.message)}<br><span class="text-xs text-slate-600">請確認金鑰與模型名稱是否正確（右上角「AI 設定」），或改用範例資料。</span></div>`;
+          AI 分析失敗：${escapeHTML(err.message)}<br><span class="text-xs text-slate-600">可以再上傳一次，或先點上方「看範例」。</span></div>`;
         showToast('AI 分析失敗');
       }
     }
@@ -1165,8 +1196,9 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
 
     async function runAIDisputeAnalysis({ files, text }) {
       const timeline = document.getElementById('timeline-nodes-container');
-      timeline.innerHTML = `<div class="pl-6 text-sm text-slate-600 flex items-center gap-2"><i data-lucide="loader-2" class="w-4 h-4 animate-spin text-[#1E3A8A]"></i>AI 正在讀取對話並整理時間軸…</div>`;
+      timeline.innerHTML = `<div class="pl-6 text-sm text-slate-600 flex items-center gap-2"><i data-lucide="loader-2" class="w-4 h-4 animate-spin text-[#1E3A8A]"></i><span class="ai-progress">AI 正在讀取對話並整理時間軸…</span></div>`;
       document.getElementById('dispute-analysis').classList.add('hidden');
+      document.getElementById('dispute-results').classList.remove('hidden');
       refreshIcons();
       const started = performance.now();
       try {
@@ -1538,6 +1570,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         gotoGenerator(a);
       } else if (area === 'dispute') {
         switchTab('dispute');
+        if (document.getElementById('dispute-results').classList.contains('hidden') && a !== 'limit' && a !== '153') resetChatDemo();
         if (a === 'timeline' || a === 'notice') {
           resetChatDemo();
           setTimeout(() => flashElement(document.getElementById(a === 'timeline' ? 'timeline-nodes-container' : 'legal-notice-draft')), 100);
@@ -1915,7 +1948,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       nameEl.textContent = file.name;
       const sizeKB = (file.size / 1024).toFixed(1);
       const isTxt = file.name.toLowerCase().endsWith('.txt');
-      metaEl.textContent = `檔案大小：${sizeKB} KB｜類型：${file.type || '文件檔'}｜${hasAI() ? '已送交 AI 辨識與分析' : (isTxt ? '已讀取文字（關鍵字比對）' : '未設定 AI 金鑰，無法辨識')}`;
+      metaEl.textContent = '';
 
       // 若為圖片檔，顯示實際圖片縮圖預覽
       if (file.type.startsWith('image/')) {
@@ -1953,8 +1986,8 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
     function clearUploadedContract() {
       document.getElementById('uploaded-contract-preview-card').classList.add('hidden');
       document.getElementById('contract-file-input').value = '';
-      loadSampleContract('youtuber');
-      showToast('已清除上傳檔案並還原預設範例');
+      document.getElementById('audit-results').classList.add('hidden');
+      showToast('已移除檔案');
     }
 
     function analyzeCustomContractText() {
@@ -2096,6 +2129,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
 
     function renderContractData(data, meta) {
       meta = meta || {};
+      document.getElementById('audit-results').classList.remove('hidden');
       document.getElementById('analysis-mode').textContent = meta.mode || '範例資料';
       document.getElementById('analysis-time').textContent = meta.seconds == null ? '—' : `${meta.seconds.toFixed(1)} 秒`;
       document.getElementById('citation-status').textContent = meta.citation || '—';
@@ -2379,10 +2413,11 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       setDisputeMode('unpaid');
       document.getElementById('chat-file-input').value = '';
       renderDisputeData(defaultDisputeData);
-      showToast('已還原預設插畫家對話截圖範例');
+      showToast('已載入範例：插畫家小晴被拖欠款項');
     }
 
     function renderDisputeData(data) {
+      document.getElementById('dispute-results').classList.remove('hidden');
       document.getElementById('chat-gallery-label').textContent = data.label;
       const thumbContainer = document.getElementById('chat-thumbnails');
       thumbContainer.innerHTML = '';
@@ -2554,10 +2589,8 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
 
     // 初始化所有模組資料與圖示
     window.addEventListener('DOMContentLoaded', () => {
-      renderContractData(sampleContracts.youtuber, { mode: '範例資料（非即時分析）', seconds: null, citation: '法條皆來自條款風險庫' });
       updateContractDraft();
       updateAIStatusBadge();
-      renderDisputeData(defaultDisputeData);
       renderChecklist();
       renderVerifyList();
       refreshIcons();
