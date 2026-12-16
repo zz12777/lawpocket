@@ -333,7 +333,7 @@
                   <li>出處驗證：<span id="citation-status" class="text-slate-800 font-semibold">—</span></li>
                   <li>本次用量：<span id="analysis-usage" class="text-slate-800 font-semibold">—</span></li>
                 </ul>
-                <p class="mt-1.5 pl-5 text-[11px] text-slate-400">成本依 Gemini 2.5 Flash 付費版單價估算（與商業模式試算表相同），未含 1.5 倍緩衝。</p>
+                <p class="mt-1.5 pl-5 text-[11px] text-slate-400">成本依實際模型的付費版單價估算（Gemini 3.5 Flash-Lite 與商業模式試算表相同），未含 1.5 倍緩衝。</p>
               </details>
             </div>
             <div id="risk-cards-container" class="space-y-3"></div>
@@ -485,7 +485,7 @@
                 <li>耗時：<span id="dispute-analysis-time" class="text-slate-800 font-semibold"></span></li>
                 <li>本次用量：<span id="dispute-analysis-usage" class="text-slate-800 font-semibold"></span></li>
               </ul>
-              <p class="mt-1.5 pl-5 text-[11px] text-slate-400">成本依 Gemini 2.5 Flash 付費版單價估算（與商業模式試算表相同），未含 1.5 倍緩衝。</p>
+              <p class="mt-1.5 pl-5 text-[11px] text-slate-400">成本依實際模型的付費版單價估算（Gemini 3.5 Flash-Lite 與商業模式試算表相同），未含 1.5 倍緩衝。</p>
             </details>
           </div>
 
@@ -740,8 +740,8 @@
       </div>
       <details class="text-xs text-slate-600">
         <summary>進階：模型名稱</summary>
-        <input type="text" id="ai-model-input" class="input mt-2" placeholder="gemini-flash-latest">
-        <p class="text-[11px] text-slate-500 mt-1">預設自動使用最新 Flash 模型；出錯時可改成 AI Studio 列出的名稱。</p>
+        <input type="text" id="ai-model-input" class="input mt-2" placeholder="gemini-3.5-flash-lite">
+        <p class="text-[11px] text-slate-500 mt-1">預設 gemini-3.5-flash-lite（與商業模式試算表相同）；出錯時可改成 AI Studio 列出的名稱。</p>
       </details>
       <details class="text-xs text-slate-600">
         <summary>用量紀錄（<span id="usage-log-count">0</span> 筆）</summary>
@@ -833,7 +833,7 @@
     // ==============================================================
     // 金鑰只存在使用者自己的瀏覽器，不寫進程式碼、不會上傳到 GitHub。
     const AI_SETTINGS_KEY = 'lawpocket_ai_settings';
-    const DEFAULT_MODEL = 'gemini-flash-latest';
+    const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
     let aiSettings = { apiKey: '', model: DEFAULT_MODEL };
     try {
       const saved = JSON.parse(localStorage.getItem(AI_SETTINGS_KEY) || 'null');
@@ -893,8 +893,18 @@
     }
 
     // ---------- 用量與成本估算（單價與「LawPocket 商業模式試算」一致） ----------
-    // Gemini 2.5 Flash 付費版：輸入 US$0.30、輸出 US$2.50（每百萬 token，輸出含思考 token）；匯率 32
-    const PRICE_IN_USD = 0.30, PRICE_OUT_USD = 2.50, USD_TWD = 32;
+    // 付費版單價（US$／每百萬 token，輸出含思考 token），依 Google 官方價格頁；匯率 32
+    // Gemini 3.5 Flash-Lite 與試算表基準相同（0.30／2.50）；3.5 Flash 為試算表的「改用較貴模型」情境
+    const MODEL_PRICES = [
+      { prefix: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', input: 0.30, output: 2.50 },
+      { prefix: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash', input: 1.50, output: 9.00 },
+      { prefix: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', input: 0.30, output: 2.50 }
+    ];
+    const USD_TWD = 32;
+    function priceFor(model) {
+      const m = String(model || '').replace(/^models\//, '');
+      return MODEL_PRICES.find(p => m.startsWith(p.prefix)) || null;
+    }
     let lastAIMeta = null;
     const USAGE_KEY = 'lawpocket_usage_log';
     let usageLog = [];
@@ -906,11 +916,13 @@
       const u = lastAIMeta.usage;
       const tin = u.promptTokenCount || 0;
       const tout = (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0);
-      const twd = (tin * PRICE_IN_USD + tout * PRICE_OUT_USD) / 1e6 * USD_TWD;
-      usageLog.push({ time: new Date().toISOString(), feature, model: lastAIMeta.model, input: tin, output: tout, twd: Number(twd.toFixed(3)), seconds: Number(seconds.toFixed(1)) });
+      const price = priceFor(lastAIMeta.model);
+      const twd = price ? (tin * price.input + tout * price.output) / 1e6 * USD_TWD : null;
+      usageLog.push({ time: new Date().toISOString(), feature, model: lastAIMeta.model, input: tin, output: tout, twd: twd == null ? '' : Number(twd.toFixed(3)), seconds: Number(seconds.toFixed(1)) });
       try { localStorage.setItem(USAGE_KEY, JSON.stringify(usageLog.slice(-200))); } catch (e) { /* 只在本次有效 */ }
       updateUsageCount();
-      return { model: lastAIMeta.model, text: `輸入 ${tin.toLocaleString()} token、輸出 ${tout.toLocaleString()} token（含思考），約 NT$${twd.toFixed(2)}` };
+      const costText = twd == null ? '此模型未列單價，無法估算成本' : `約 NT$${twd.toFixed(2)}（${price.label} 單價）`;
+      return { model: lastAIMeta.model, text: `輸入 ${tin.toLocaleString()} token、輸出 ${tout.toLocaleString()} token（含思考），${costText}` };
     }
 
     function updateUsageCount() {
@@ -932,9 +944,18 @@
       showToast('已清除用量紀錄');
     }
 
+    // 整理模型名稱：去掉從網頁複製時多出的「models/」、連結、空白與全形字元
+    function cleanModelName(raw) {
+      let m = String(raw || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
+      const found = m.match(/gemini-[a-z0-9.\-]+/);
+      if (found) m = found[0];
+      m = m.replace(/^models\//, '').replace(/[^a-z0-9.\-]/g, '').replace(/[.\-]+$/, '');
+      return m || DEFAULT_MODEL;
+    }
+
     // ---------- 呼叫 Gemini ----------
     async function callGemini(parts, systemText) {
-      const model = (aiSettings.model || DEFAULT_MODEL).trim();
+      const model = cleanModelName(aiSettings.model);
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const res = await fetch(url, {
         method: 'POST',
@@ -1290,7 +1311,8 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
 
     function saveAISettings() {
       aiSettings.apiKey = document.getElementById('ai-key-input').value.trim();
-      aiSettings.model = document.getElementById('ai-model-input').value.trim() || DEFAULT_MODEL;
+      aiSettings.model = cleanModelName(document.getElementById('ai-model-input').value);
+      document.getElementById('ai-model-input').value = aiSettings.model;
       try { localStorage.setItem(AI_SETTINGS_KEY, JSON.stringify(aiSettings)); } catch (e) { /* 只在本次有效 */ }
       updateAIStatusBadge();
       closeAISettings();
@@ -1309,7 +1331,8 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       const out = document.getElementById('ai-test-result');
       const prev = Object.assign({}, aiSettings);
       aiSettings.apiKey = document.getElementById('ai-key-input').value.trim();
-      aiSettings.model = document.getElementById('ai-model-input').value.trim() || DEFAULT_MODEL;
+      aiSettings.model = cleanModelName(document.getElementById('ai-model-input').value);
+      document.getElementById('ai-model-input').value = aiSettings.model;
       out.className = 'text-xs text-slate-500';
       out.textContent = '測試中…';
       try {

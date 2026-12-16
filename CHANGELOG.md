@@ -5,6 +5,20 @@
 
 ---
 
+# 第七輪：改用 Gemini 3.5 Flash-Lite（2026/12/16）
+
+測試連線時 Google 回覆：gemini-2.5-flash 已不開放給新使用者，建議改用 gemini-3.5-flash-lite。
+
+| 項目 | 原本 | 改成 | 原因 |
+|---|---|---|---|
+| 預設模型 | gemini-flash-latest（自動指向最新 Flash） | gemini-3.5-flash-lite | 新使用者已無法用 2.5 Flash；3.5 Flash-Lite 單價與試算表基準相同 |
+| 成本估算 | 固定用 2.5 Flash 單價 | 依實際回傳的模型套用單價：3.5 Flash-Lite（US$0.30／2.50）、3.5 Flash（US$1.50／9.00）、2.5 Flash（US$0.30／2.50）；其他模型顯示「未列單價」 | 換模型時成本不會算錯 |
+| 分析資訊說明 | 依 Gemini 2.5 Flash 單價估算 | 依實際模型單價估算，並註明用的是哪個模型的單價 | 同上 |
+| 模型名稱格式 | 直接使用輸入的文字；從網頁複製時多帶「models/」、連結或全形字，會出現「unexpected model name format」錯誤 | 自動整理成正確格式（例如 `[gemini-3.5-flash-lite](https://…)`、`models/gemini-3.5-flash-lite`、`Gemini 3.5 Flash-Lite` 都會變成 `gemini-3.5-flash-lite`）；空白就用預設值 | 測試連線時出現格式錯誤 |
+| AI 設定提示 | 預設自動使用最新 Flash 模型 | 預設 gemini-3.5-flash-lite（與商業模式試算表相同） | 同上 |
+
+---
+
 # 第六輪：對齊最新簡報與商業模式試算（2026/12/16）
 
 以 12/16 的 Demo 腳本、商業模式簡報、商業模式試算表為準。
