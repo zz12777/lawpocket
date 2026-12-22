@@ -49,7 +49,7 @@
       border: 1px dashed #94A3B8; margin: 0 2px;
     }
     /* 風險等級：高＝深橘、中＝橘、低＝藍、無法判斷＝灰 */
-    body.demo .internal-only { display: none !important; }
+    body:not(.internal) .internal-only { display: none !important; }
     .clause-highlight-high, .clause-highlight-mid, .clause-highlight-low, .clause-highlight-unknown { cursor: pointer; transition: background-color .15s; }
     .clause-highlight-high { background: #FFF7ED; border-left: 4px solid var(--orange-deep); }
     .clause-highlight-mid { background: #FFFBEB; border-left: 4px solid var(--orange); }
@@ -1223,10 +1223,14 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
         const isUse = r.dispute_type === 'unauthorized_use';
         const speakerName = { me: '我', client: isUse ? '品牌方' : '業主', unknown: '' };
         let prevTime = null;
+        let misuseShown = false;
         const nodes = events.map(ev => {
           let st = STAGE_STYLE[ev.stage] || STAGE_STYLE.other;
+          // 未經同意使用：只有第一則「對方未經同意使用作品」保留標籤與法條說明，其餘一律依說話者標示
+          const keepMisuse = isUse && ev.stage === 'misuse' && !misuseShown;
+          if (keepMisuse) misuseShown = true;
           // demand／other 依說話者標示，避免「催款／要求處理」套在每一句
-          if (ev.stage === 'demand' || ev.stage === 'other' || !STAGE_STYLE[ev.stage]) {
+          if ((isUse && !keepMisuse) || ev.stage === 'demand' || ev.stage === 'other' || !STAGE_STYLE[ev.stage]) {
             if (ev.speaker === 'me') st = { ...STAGE_STYLE.other, label: isUse ? '我方說明' : (ev.stage === 'demand' ? '我方催款' : '我方說明'), color: 'bg-[#1E3A8A]', textColor: 'text-[#1E3A8A]' };
             else if (ev.speaker === 'client') st = { ...STAGE_STYLE.other, label: isUse ? '品牌方回應' : '業主回應', color: 'bg-[#C2410C]', textColor: 'text-[#C2410C]', boxClass: 'bg-orange-50 border-orange-200' };
           }
@@ -2611,8 +2615,8 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
 
     // 初始化所有模組資料與圖示
     window.addEventListener('DOMContentLoaded', () => {
-      // 錄影／對外展示：網址加 ?demo 就隱藏團隊用的內部法條驗證
-      if (/[?&]demo\b/.test(location.search)) document.body.classList.add('demo');
+      // 內部法條驗證只給團隊用：網址加 ?internal=1 才顯示，一般網址看不到
+      if (/[?&]internal\b/.test(location.search)) document.body.classList.add('internal');
       updateContractDraft();
       updateAIStatusBadge();
       renderChecklist();
