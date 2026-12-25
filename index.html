@@ -113,7 +113,7 @@
         <i data-lucide="settings" class="w-4 h-4"></i><span>AI 設定</span>
       </button>
       <button type="button" onclick="openReferralModal()" class="btn btn-accent w-full">
-        <i data-lucide="life-buoy" class="w-4 h-4"></i>找真人協助
+        <i data-lucide="life-buoy" class="w-4 h-4"></i>找法扶／律師
       </button>
     </div>
   </aside>
@@ -129,7 +129,7 @@
         <i data-lucide="settings" class="w-3.5 h-3.5"></i>AI
       </button>
       <button type="button" onclick="openReferralModal()" class="text-xs bg-[#F59E0B] text-slate-900 font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
-        <i data-lucide="life-buoy" class="w-3.5 h-3.5"></i>真人協助
+        <i data-lucide="life-buoy" class="w-3.5 h-3.5"></i>找律師
       </button>
     </div>
   </header>
@@ -147,7 +147,7 @@
         <div class="flex items-start gap-2.5 text-sm text-slate-800">
           <i data-lucide="alert-triangle" class="w-5 h-5 text-[#C2410C] shrink-0 mt-0.5"></i>
           <div>
-            <strong>建議找真人專業協助</strong>
+            <strong>建議找法扶或律師協助</strong>
             <div class="text-xs text-slate-600 mt-0.5" id="escalation-reason"></div>
           </div>
         </div>
@@ -232,7 +232,7 @@
             <li><strong>有依據才回答：</strong>AI 只能依內建的法條與條款風險庫回答，引用的條號會再經程式驗證。</li>
             <li><strong>決定權在你：</strong>提供修改建議與協商回覆，要不要讓步由你決定。</li>
             <li><strong>知道界線：</strong>金額高、已涉訟、跨國或刑事案件，會主動建議找法扶或律師。</li>
-            <li><strong>保護個資：</strong>貼上的文字會先遮罩身分證、手機、Email、帳號；本站不儲存檔案。</li>
+            <li><strong>保護個資：</strong>輸入的文字會先遮罩身分證、電話、Email、帳號、地址等再送給 AI；合約與對話送出前可以先預覽、補遮。照片和截圖無法先遮罩，會先請你確認。本站不儲存檔案。</li>
           </ul>
           <p id="kb-summary" class="mt-3 text-xs text-slate-500">知識庫：法條（取自全國法規資料庫）＋創作者條款風險庫。</p>
         </details>
@@ -304,7 +304,8 @@
             <summary><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#1E3A8A]"></i>個資保護說明</summary>
             <ul class="mt-2 space-y-1 list-disc pl-5">
               <li><strong>貼上文字、TXT、文字型 PDF：</strong>先在瀏覽器讀出文字並遮罩，<strong>只送遮罩後的文字</strong>給 AI，不送檔案。</li>
-              <li>自動遮罩：身分證字號、手機、Email、銀行帳號，以及「地址：」「負責人：」「統一編號：」「立合約書人：」「生日：」「LINE ID：」等欄位後面的內容；上方填寫的內容也會遮掉。</li>
+              <li><strong>送出前預覽：</strong>會先顯示真正要送出的文字，可以再補遮，按「確認送出」才會送給 AI。</li>
+              <li>自動遮罩：身分證字號、電話、Email、銀行帳號、信用卡號、寫到門牌的地址，以及「地址：」「負責人：」「統一編號：」「立合約書人：」「生日：」「LINE ID：」等欄位後面的內容；上方填寫的內容也會遮掉。姓名、公司名稱沒有固定格式，可能漏掉，請在預覽時檢查。</li>
               <li><strong>照片、掃描檔：</strong>瀏覽器讀不到文字，無法先遮罩，會先提醒你確認，再原樣交給 AI 辨識。</li>
               <li>本站不儲存任何檔案。AI 免費版的輸入可能被服務商用於改進產品，請只用去識別化的資料。</li>
             </ul>
@@ -355,7 +356,7 @@
       <section id="tab-generator" class="tab-content hidden space-y-5">
         <div>
           <h2 class="text-2xl font-bold">合約範本</h2>
-          <p class="text-sm text-slate-600 mt-1">填寫欄位，右邊即時產生合約草稿。</p>
+          <p class="text-sm text-slate-600 mt-1">填寫欄位，即時產生合約草稿。</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -437,7 +438,7 @@
         <div>
           <h2 class="text-2xl font-bold">糾紛導航</h2>
           <p class="text-sm text-slate-600 mt-1">上傳對話截圖，整理成證據時間軸與存證信函草稿。</p>
-          <p id="loc-dispute-limit" class="text-xs text-[#C2410C] font-semibold mt-2 flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i>接案報酬 2 年內要請求，否則可能罹於時效（民法第 127 條第 7 款）</p>
+          <p id="loc-dispute-limit" class="text-xs text-[#C2410C] font-semibold mt-2 flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i>承攬報酬 2 年內要請求，否則可能罹於時效（民法第 127 條第 7 款）</p>
         </div>
 
         <div class="card p-5 space-y-4">
@@ -474,6 +475,14 @@
               <button type="button" onclick="analyzeCustomChatText()" class="btn btn-primary"><i data-lucide="list-checks" class="w-4 h-4"></i>整理時間軸</button>
             </div>
           </div>
+          <details class="text-xs text-slate-600" id="dispute-privacy">
+            <summary><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#1E3A8A]"></i>個資保護說明</summary>
+            <ul class="mt-2 space-y-1 list-disc pl-5">
+              <li><strong>貼上文字：</strong>先在瀏覽器遮罩電話、帳號、地址等，預覽確認後才送給 AI。</li>
+              <li><strong>截圖：</strong>無法先遮罩，會先請你確認，再原樣交給 AI 辨識；請先塗掉姓名、頭像、電話、帳號，也包含對方的。</li>
+              <li>本站不儲存任何檔案。AI 免費版的輸入可能被服務商用於改進產品，請只用去識別化的資料。</li>
+            </ul>
+          </details>
 
           <details id="loc-dispute-153" class="text-xs text-slate-600">
             <summary>沒簽紙本合約，對話紀錄有用嗎？</summary>
@@ -683,7 +692,7 @@
     <footer class="mt-auto border-t border-slate-200 bg-white px-4 sm:px-6 py-3">
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <span>本系統提供法律資訊，不取代律師的法律意見。<button type="button" onclick="switchTab('verify')" class="internal-only ml-2 underline hover:text-slate-800">內部法條驗證</button></span>
-        <button type="button" onclick="openReferralModal()" class="text-[#1E3A8A] font-semibold hover:underline">找真人協助 →</button>
+        <button type="button" onclick="openReferralModal()" class="text-[#1E3A8A] font-semibold hover:underline">找法扶／律師 →</button>
       </div>
     </footer>
   </main>
@@ -697,12 +706,12 @@
     <button type="button" onclick="switchTab('startup')" id="mnav-startup" class="mnav-btn flex flex-col items-center text-[11px] text-slate-500"><i data-lucide="briefcase" class="w-5 h-5 mb-0.5"></i>創業</button>
   </nav>
 
-  <!-- ==================== 真人協助 ==================== -->
+  <!-- ==================== 找法扶／律師 ==================== -->
   <div id="referral-modal" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h3 class="text-lg font-bold">找真人協助</h3>
+          <h3 class="text-lg font-bold">找法扶／律師</h3>
           <p class="text-xs text-slate-500 mt-0.5">金額高、已涉訟或跨國案件，建議找專業人士。</p>
         </div>
         <button type="button" onclick="closeReferralModal()" class="text-slate-400 hover:text-slate-700 p-1" aria-label="關閉"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -732,6 +741,30 @@
   </div>
 
   <!-- ==================== AI 設定 ==================== -->
+  <!-- ==================== 送出前確認 ==================== -->
+  <div id="send-preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-title" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full p-5 space-y-3" style="max-width:640px;max-height:92vh;max-height:92dvh;overflow-y:auto">
+      <h3 class="text-lg font-bold" id="preview-title">送出前確認</h3>
+      <div id="preview-text-part" class="space-y-3">
+        <p class="text-xs text-slate-600"><strong class="text-[#1E3A8A]" id="preview-count"></strong>。以下就是會送給 AI 的內容，請看看還有沒有姓名、公司名稱或其他個資。</p>
+        <div id="preview-text" class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:42vh;overflow-y:auto" tabindex="0"></div>
+        <div class="flex gap-2">
+          <input id="preview-extra" class="input" style="flex:1;min-width:0" aria-label="還要遮掉的字" placeholder="還要遮掉的字，例如：王小明" onkeydown="if (event.key === 'Enter' && !event.isComposing) addPreviewMask()">
+          <button type="button" onclick="addPreviewMask()" class="btn btn-ghost shrink-0">遮掉</button>
+        </div>
+      </div>
+      <div id="preview-image-part" class="hidden space-y-3">
+        <p class="text-sm text-slate-800"><strong>截圖無法先遮罩個資</strong>，會原樣交給 AI 辨識。請確認已塗掉姓名、頭像、電話、帳號等資料，也包含對方的；或改用「貼上文字」，系統會先遮罩。</p>
+        <div id="preview-images" class="grid grid-cols-2 gap-2"></div>
+      </div>
+      <p class="text-xs text-slate-500">AI 免費版的輸入可能被 Google 用於改進產品，請只用去識別化的資料。</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeSendPreview(false)" class="btn btn-ghost">取消</button>
+        <button type="button" onclick="closeSendPreview(true)" class="btn btn-primary" id="preview-send">確認送出</button>
+      </div>
+    </div>
+  </div>
+
   <div id="ai-settings-modal" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
@@ -744,7 +777,7 @@
       <div>
         <label class="label" for="ai-key-input">Gemini API 金鑰</label>
         <input type="password" id="ai-key-input" autocomplete="off" class="input" placeholder="從 Google AI Studio 取得">
-        <p class="text-[11px] text-slate-500 mt-1">只存在這台電腦的瀏覽器，不會上傳。</p>
+        <p class="text-[11px] text-slate-500 mt-1">只存在這個瀏覽器，分析時只傳給 Google；本站不會收到。用公用電腦請記得清除金鑰。</p>
       </div>
       <div class="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-slate-800">
         <strong>請只用範例或去識別化的資料。</strong>Gemini 免費版的輸入可能被 Google 用於改進產品。
@@ -1223,7 +1256,7 @@ ${riskList}
           parts.push({ inline_data: { mime_type: file.type || 'application/pdf', data: await fileToBase64(file) } });
           parts.push({ text: '請分析這份合約。' });
         } else {
-          parts.push({ text: `請分析以下合約條款（已在瀏覽器端遮罩部分個資）：\n\n${maskPIIPlain(text)}` });
+          parts.push({ text: `請分析以下合約條款（已在瀏覽器端遮罩部分個資）：\n\n${text}` });
         }
         const result = await callGemini(parts, buildAuditPrompt(knowledge));
         const verified = verifyCitations(result.clauses, knowledge);
@@ -1254,7 +1287,7 @@ ${riskList}
     // ---------- 個資遮罩（送出前在瀏覽器執行） ----------
     // 1. 使用者填的名稱 → [我方]／[對方]；其他要遮掉的內容 → [已遮罩]
     // 2. 欄位標籤後的內容（地址：、負責人：、統一編號：、立合約書人：……）
-    // 3. 固定格式：身分證字號、手機、Email、銀行帳號
+    // 3. 固定格式：身分證字號、手機、市話、Email、銀行帳號、信用卡、寫到門牌的地址
     const MASK_LABELS = ['立合約書人', '立約人', '立書人', '姓名', '公司名稱', '負責人', '代表人', '聯絡人', '承辦人', '戶名',
       '地址', '住址', '戶籍地址', '戶籍地', '生日', '出生年月日', '出生日期', 'LINE ID', 'Line ID', 'LINE帳號', '通訊地址', '聯絡地址', '營業地址', '統一編號', '統編', '身分證字號', '身分證統一編號', '電話', '手機', '帳號', '帳戶'];
     function getMaskNames() {
@@ -1276,14 +1309,48 @@ ${riskList}
         const loose = n => [...norm(n)].map(ch => ch === '台' ? '[台臺]' : esc(ch)).join('\\s*');
         s = s.replace(new RegExp(words.map(w => loose(w[0])).join('|'), 'g'), n => wrap(labelOf.get(norm(n))));
       }
+      const M = wrap('已遮罩');
+      // 「王小明（以下簡稱乙方）」：遮掉括號前的姓名／公司名，保留甲乙方身分
+      s = s.replace(/([\u4e00-\u9fffA-Za-z0-9&.·○]{2,40})(\s*[（(][^（）()\n]{0,80}稱[為：:「『"]?\s*(?:甲|乙|丙|丁)方)/g, (m, run, tail) => {
+        if (/^(甲|乙|丙|丁|我|對|雙|他)方$/.test(run)) return m;
+        const lead = run.match(/^(?:.*(?:立合約書人|立約人|立書人|與|由|及|暨)|.*[\u4e00-\u9fff]{2}和(?=.{2}))?/)[0];
+        const name = run.slice(lead.length);
+        return name.length >= 2 ? lead + M + tail : m;
+      });
       const labelRe = new RegExp(`(${MASK_LABELS.join('|')})(\\s*[：:]\\s*)(?!\\[|<span)([^\\n，,。；;<]{1,40})`, 'g');
-      s = s.replace(labelRe, (m, l, sep) => `${l}${sep}${wrap('已遮罩')}`);
-      s = s.replace(/(^|\n)(\s*(?:甲方|乙方)\s*[：:]\s*)(?!\[|<span)([^\n，,。；;<]{1,40})/g, (m, a, b) => `${a}${b}${wrap('已遮罩')}`);
+      s = s.replace(labelRe, (m, l, sep) => `${l}${sep}${M}`);
+      // 「甲方：」後面是名稱才遮；是條款或對話內容（應、須、不得、沒問題……）就保留，AI 才看得到
+      s = s.replace(/(^|\n)(\s*(?:甲方|乙方)\s*[：:]\s*)(?!\[|<span)([^\n，,。；;<]{1,40})/g, (m, a, b, c) => {
+        const t = c.trim();
+        const isClause = t.length > 4 && /應|須|不得|得於|同意|負責|支付|給付|提供|保證|承諾|可以|請|沒|嗎|已經|如有|每/.test(t) && !/(公司|工作室|商行|企業社|事務所|協會)$/.test(t);
+        const isReply = /^(好|好的|可以|沒問題|收到|同意|確認|謝謝|了解|OK|ok)[！!～~]*$/.test(t);
+        return isClause || isReply ? m : `${a}${b}${M}`;
+      });
       return s
-        .replace(/[A-Z][12]\d{8}/g, wrap('已遮罩身分證號'))
-        .replace(/09\d{2}-?\d{3}-?\d{3}/g, wrap('已遮罩手機號碼'))
-        .replace(/[\w.-]+@[\w.-]+\.\w+/g, wrap('已遮罩Email'))
-        .replace(/(?<![\d\w])\d{10,16}(?![\d\w])/g, wrap('已遮罩銀行帳號'));
+        // 沒有冒號的欄位
+        .replace(/(姓名|負責人|代表人|聯絡人|戶名)([ \t\u3000]+)([\u4e00-\u9fff]{2,4})(?=\s|$|[，,。；;（(])/g, (m, l, sp) => `${l}${sp}${M}`)
+        .replace(/((?:統一編號|統編)\s*(?:為|是)?\s*|(?:公司|行號|工作室|商行|企業社)\s*[（(]\s*)\d{8}(?!\d)/g, (m, l) => l + M)
+        .replace(/(LINE\s*(?:ID|帳號)?\s*(?:是|為|[：:])\s*@?)(?!\[|<|https?:)[A-Za-z0-9][A-Za-z0-9._-]{3,19}/gi, (m, l) => l + M)
+        .replace(/(護照(?:號碼)?\s*(?:[：:]|為|是)?\s*)[A-Za-z]?\d{8,9}(?!\d)/g, (m, l) => l + M)
+        .replace(/(?:民國\s*)?\d{2,4}\s*[年\/.-]\s*\d{1,2}\s*[月\/.-]\s*\d{1,2}\s*日?(?=\s*(?:出生|生(?![效產活])))/g, M)
+        // 地址：有縣市，或有鄉鎮市區＋路街，並且寫到門牌「號」
+        .replace(/(?:(?<!\d)\d{3,6}\s*)?(?:[台臺][北中南東]|新北|桃園|高雄|基隆|新竹|嘉義|苗栗|彰化|南投|雲林|屏東|宜蘭|花蓮|澎湖|金門|連江)\s*[縣市][^\n，,。；;：:（）()「」<\[]{1,40}?[\d一二三四五六七八九十]\s*號(?:\s*之\s*\d+)?(?:\s*[\d一二三四五六七八九十]+\s*樓(?:\s*之\s*\d+)?)?/g, wrap('已遮罩地址'))
+        .replace(/[\u4e00-\u9fff]{1,3}[區鄉鎮市][^\n，,。；;：:（）()「」<\[]{0,20}?(?:路|街|大道|巷|村|里)[^\n，,。；;：:（）()「」<\[]{0,20}?[\d一二三四五六七八九十]\s*號(?:\s*之\s*\d+)?(?:\s*[\d一二三四五六七八九十]+\s*樓(?:\s*之\s*\d+)?)?/g, wrap('已遮罩地址'))
+        // 身分證、新舊式居留證（大小寫、中間有空格都算）
+        .replace(/(?<![A-Za-z0-9])[A-Za-z]\s?[1289]\d{8}(?!\d)/g, wrap('已遮罩身分證號'))
+        .replace(/(?<![A-Za-z0-9])[A-Za-z][A-Da-d]\d{8}(?!\d)/g, wrap('已遮罩身分證號'))
+        // 手機、市話（空格、連字號、括號、+886）
+        .replace(/(?<!\d)(?:\+?886[\s-]?0?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{3}(?!\d)/g, wrap('已遮罩手機號碼'))
+        .replace(/(?<![\d:\/.-])(?:\+?886[\s-]?\d{1,2}[\s-]|[（(]0\d{1,2}[）)]\s?|0\d{1,2}[\s-])\d{3,4}[\s-]?\d{3,4}(?:\s*(?:#|分機)\s*\d{1,6})?(?!\d)/g, wrap('已遮罩電話'))
+        .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, wrap('已遮罩Email'))
+        // 信用卡、銀行帳號：4 碼一組用空格分開，或用連字號分開，總共 10–16 碼；日期不算
+        .replace(/(?<![\w.,-])\d{4}(?:[ -]\d{4}){2,3}(?:[ -]\d{1,3})?(?![\w-])/g, wrap('已遮罩帳號'))
+        .replace(/(?<![\w.,-])\d{2,8}(?:-\d{1,8}){1,4}(?![\w-])/g, m => {
+          const n = m.replace(/-/g, '').length;
+          return n >= 10 && n <= 16 && !/^(19|20)\d{2}-\d{1,2}-\d{1,2}/.test(m) ? wrap('已遮罩帳號') : m;
+        })
+        // 連續 10–16 碼當成帳號；前後有「新臺幣／元」的是金額，不遮
+        .replace(/(新臺幣|新台幣|NT\$|\$)?(\s*)(?<![\d\w])(\d{10,16})(?![\d\w])(?!\s*(?:元|圓|塊))/g, (m, cur) => cur ? m : m.replace(/\d+/, wrap('已遮罩銀行帳號')));
     }
     // 純文字版（送給 AI 的內容用，不加 HTML 標籤）
     function maskPIIPlain(text) {
@@ -1356,7 +1423,7 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
           }
           parts.push({ text: '以上是依時間順序上傳的對話截圖，請整理證據時間軸。' });
         } else {
-          parts.push({ text: `以下是對話紀錄文字：\n\n${maskPIIPlain(text)}` });
+          parts.push({ text: `以下是對話紀錄文字：\n\n${text}` });
         }
         const r = await callGemini(parts, DISPUTE_PROMPT);
         const events = Array.isArray(r.events) ? r.events : [];
@@ -1446,7 +1513,7 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
       if (hasAI()) {
         out.textContent = 'AI 判斷中…';
         try {
-          const r = await callGemini([{ text }],
+          const r = await callGemini([{ text: maskPIIPlain(text) }],
             `你是「LawPocket 口袋法務」的意圖分流器。依使用者描述，選出最適合的功能：
 audit（簽約前看合約風險）、generator（需要產生合約範本或課程退費條款）、dispute（已發生拖欠款、盜用等糾紛）、startup（創業、開店、合夥、租約、創業資源）。
 escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事問題時為 true。
@@ -1672,11 +1739,11 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         text: '向鄉鎮市區公所調解委員會申請調解，免費。',
         claude: { ok: false, note: 'Claude 未比對，請確認法源（鄉鎮市調解條例）', src: [] },
         uses: [{ label: '糾紛導航｜申請調解', origin: '第一版', go: 'dispute:mediation' },
-               { label: '真人協助視窗', origin: '第一版', go: 'referral' }] },
+               { label: '法扶／律師視窗', origin: '第一版', go: 'referral' }] },
       { id: 'fact-laf-phone', title: '法律扶助基金會專線 412-8518', kind: '說明', proposal: false, official: '',
         text: '法扶全國專線 412-8518（手機請加 02）。',
         claude: { ok: false, note: 'Claude 未比對，請到法扶官網確認', src: [] },
-        uses: [{ label: '真人協助視窗', origin: '第一版', go: 'referral' }] },
+        uses: [{ label: '法扶／律師視窗', origin: '第一版', go: 'referral' }] },
       { id: 'fact-course-fee', title: '課程退費：行政手續費上限 5%', kind: '契約條款', proposal: false, official: '',
         text: '已開始提供部分服務者，按未提供之比例退費（得扣除必要行政手續費上限 5%）。',
         claude: { ok: false, note: '這是範本自訂的條款，不是法條；5% 是否合理、有無依據，請法律組確認', src: [] },
@@ -2151,7 +2218,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         const reader = new FileReader();
         reader.onload = function(evt) {
           if (hasAI()) {
-            runAIContractAnalysis(file.name, { text: evt.target.result });
+            confirmMaskedText(evt.target.result, masked => runAIContractAnalysis(file.name, { text: masked }));
           } else {
             runRuleBasedContractAnalysis(file.name, evt.target.result);
             showToast(`已讀取「${file.name}」並以關鍵字比對完成初步健檢`);
@@ -2163,8 +2230,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         extractPdfText(file).then(text => {
           if (text) {
             if (hasAI()) {
-              showToast('已讀出 PDF 文字並遮罩個資，只送文字給 AI 分析');
-              runAIContractAnalysis(file.name, { text, source: 'pdf' });
+              confirmMaskedText(text, masked => runAIContractAnalysis(file.name, { text: masked, source: 'pdf' }));
             } else {
               runRuleBasedContractAnalysis(file.name, text);
               showToast(`已讀取「${file.name}」並以關鍵字比對完成初步健檢`);
@@ -2260,11 +2326,70 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         return;
       }
       if (hasAI()) {
-        runAIContractAnalysis('自訂貼上合約條款', { text: rawText });
+        confirmMaskedText(rawText, masked => runAIContractAnalysis('自訂貼上合約條款', { text: masked }));
       } else {
         runRuleBasedContractAnalysis('自訂貼上合約條款（關鍵字比對）', rawText);
         showToast('已完成關鍵字比對。設定 AI 金鑰後可改由 AI 逐條分析');
       }
+    }
+
+    // ---------- 送出前確認：讓使用者看到真正會送給 AI 的內容 ----------
+    let previewRaw = '', previewMasked = '', previewOk = null;
+    function openSendPreview(isImage) {
+      document.getElementById('preview-text-part').classList.toggle('hidden', isImage);
+      document.getElementById('preview-image-part').classList.toggle('hidden', !isImage);
+      document.getElementById('send-preview-modal').classList.remove('hidden');
+    }
+    function confirmMaskedText(raw, onOk) {
+      previewRaw = raw;
+      previewOk = () => onOk(previewMasked);
+      document.getElementById('preview-extra').value = '';
+      renderSendPreview();
+      openSendPreview(false);
+      document.getElementById('preview-text').scrollTop = 0;
+    }
+    function renderSendPreview() {
+      previewMasked = maskPIIPlain(previewRaw);   // 畫面顯示和送出的是同一份文字
+      const tag = /\[(已遮罩[^\]]{0,8}|我方|對方)\]/g;
+      const n = (previewMasked.match(tag) || []).length;
+      document.getElementById('preview-count').textContent = n ? `已遮罩 ${n} 處` : '沒有找到可自動遮罩的內容';
+      document.getElementById('preview-text').innerHTML = escapeHTML(previewMasked).replace(tag, "<span class='mask-tag'>[$1]</span>");
+    }
+    function addPreviewMask() {
+      const input = document.getElementById('preview-extra');
+      const v = input.value.trim();
+      if (v.length < 2) { showToast('請輸入至少 2 個字'); return; }
+      const before = previewMasked;
+      const extra = document.getElementById('mask-names-extra');
+      const old = extra.value;
+      extra.value = [old.trim(), v].filter(Boolean).join('、');
+      renderSendPreview();
+      if (previewMasked === before) { extra.value = old; showToast('內容裡找不到這些字，請照原文的寫法填'); return; }
+      input.value = '';
+      showToast('已遮掉');
+    }
+    function confirmRawImages(files, onOk) {
+      previewOk = onOk;
+      const box = document.getElementById('preview-images');
+      box.innerHTML = '';
+      files.forEach(f => {
+        const img = document.createElement('img');
+        img.alt = f.name;
+        img.src = URL.createObjectURL(f);
+        img.onload = () => URL.revokeObjectURL(img.src);
+        img.style.cssText = 'width:100%;height:110px;object-fit:cover;border-radius:8px;border:1px solid #E2E8F0';
+        box.appendChild(img);
+      });
+      openSendPreview(true);
+    }
+    function closeSendPreview(send) {
+      document.getElementById('send-preview-modal').classList.add('hidden');
+      const ok = previewOk;
+      previewOk = null; previewRaw = '';
+      document.getElementById('preview-images').innerHTML = '';
+      document.getElementById('chat-file-input').value = '';
+      document.getElementById('contract-file-input').value = '';
+      if (send && ok) ok(); else showToast('已取消，內容沒有送出');
     }
 
     // 將使用者輸入轉成純文字，避免被當成 HTML 執行
@@ -2545,11 +2670,11 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
           textColor: "text-[#C2410C]",
           boxClass: "bg-orange-50 border-orange-200",
           title: "2026/11/20 11:10｜節點 4：催款未果",
-          content: "<strong>小晴：</strong>「請問 8 月插畫案款項何時能匯款呢？已過三個月了。」（業主已讀不回）",
+          content: "<strong>小晴：</strong>「請問 8 月插畫案款項何時能匯款呢？快三個月了。」（業主已讀不回）",
           note: null
         }
       ],
-      notice: "敬啟者：\n緣本人（下稱承攬人）於民國 115 年 8 月 10 日與 貴公司透過通訊軟體 LINE 約定承攬「主視覺插畫 3 張」設計案，約定報酬總額為新臺幣（下同）24,000 元整。本人已依約於同年 8 月 25 日交付全部工作物並經 貴公司確認收受無誤。\n\n惟迄今已逾三個月，貴公司仍未依民法第 505 條給付報酬，經多次催告均未獲置理。特發此函催告，請 貴公司於函到後【7 日】內，將前開報酬 24,000 元匯入本人指定帳戶，逾期未付，本人將依法向調解委員會聲請調解或向法院聲請核發支付命令。仍盼 貴公司於期限內處理，以維雙方合作情誼並免訟累。"
+      notice: "敬啟者：\n緣本人（下稱承攬人）於民國 115 年 8 月 10 日與 貴公司透過通訊軟體 LINE 約定承攬「主視覺插畫 3 張」設計案，約定報酬總額為新臺幣（下同）24,000 元整。本人已依約於同年 8 月 25 日交付全部工作物並經 貴公司確認收受無誤。\n\n惟迄今已近三個月，貴公司仍未依民法第 505 條給付報酬，經多次催告均未獲置理。特發此函催告，請 貴公司於函到後【7 日】內，將前開報酬 24,000 元匯入本人指定帳戶，逾期未付，本人將依法向調解委員會聲請調解或向法院聲請核發支付命令。仍盼 貴公司於期限內處理，以維雙方合作情誼並免訟累。"
     };
 
     function switchChatInputMode(mode) {
@@ -2596,7 +2721,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         return;
       }
       if (hasAI()) {
-        runAIDisputeAnalysis({ files });
+        confirmRawImages(files, () => runAIDisputeAnalysis({ files }));
         return;
       }
       // 沒有金鑰：只顯示截圖，不假裝已經讀懂內容
@@ -2622,7 +2747,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         return;
       }
       if (hasAI()) {
-        runAIDisputeAnalysis({ text: raw });
+        confirmMaskedText(raw, masked => runAIDisputeAnalysis({ text: masked }));
         return;
       }
       const lines = raw.split(/\r?\n+/).filter(l => l.trim().length > 0);
