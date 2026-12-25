@@ -36,3 +36,8 @@
   2. 執行 `python3 tools/build_laws.py FalV.xml`。
   3. 把新的 `laws.js` 上傳到 GitHub。
 - 命令類法規（例如「通訊交易解除權合理例外情事適用準則」）不在這個檔案內，仍使用 index.html 內建的條文，需要人工核對。
+
+## PDF 讀取（vendor/pdfjs）
+
+- `vendor/pdfjs/` 是 Mozilla 的 pdf.js（v3.11.174，Apache-2.0，授權見同資料夾的 LICENSE），用來在瀏覽器讀出 PDF 文字、遮罩個資後才送給 AI。
+- 上傳 GitHub 時，`vendor/pdfjs/` 要和 `index.html` 放在同一層。少了這個資料夾，上傳 PDF 會被當成讀不到文字，先提醒使用者再原樣送出。
