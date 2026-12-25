@@ -292,18 +292,19 @@
           </div>
 
           <details class="text-xs text-slate-600">
-            <summary><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#1E3A8A]"></i>送出前也遮掉姓名、公司名稱（選填）</summary>
+            <summary><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#1E3A8A]"></i>送出前也遮掉姓名、公司名稱、地址等（選填）</summary>
             <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
               <label class="block">我方名稱<input id="mask-names-self" class="input mt-1" placeholder="例如：王小明、小明工作室（可用逗號分隔）"></label>
               <label class="block">對方名稱<input id="mask-names-other" class="input mt-1" placeholder="例如：○○股份有限公司"></label>
+              <label class="block" style="grid-column:1/-1">其他要遮掉的內容<input id="mask-names-extra" class="input mt-1" placeholder="例如：地址、生日、LINE ID（可用逗號分隔）"></label>
             </div>
-            <p class="mt-1 text-slate-500">填了之後，全文出現的這些名稱會先換成「[我方]」「[對方]」才送出。只在這次使用，不會儲存。</p>
+            <p class="mt-1 text-slate-500">填了之後，全文出現的名稱會先換成「[我方]」「[對方]」，其他內容換成「[已遮罩]」才送出；請照合約上的寫法填，寫法不同會遮不到。只在這次使用，不會儲存。</p>
           </details>
           <details class="text-xs text-slate-600">
             <summary><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#1E3A8A]"></i>個資保護說明</summary>
             <ul class="mt-2 space-y-1 list-disc pl-5">
               <li><strong>貼上文字、TXT、文字型 PDF：</strong>先在瀏覽器讀出文字並遮罩，<strong>只送遮罩後的文字</strong>給 AI，不送檔案。</li>
-              <li>自動遮罩：身分證字號、手機、Email、銀行帳號，以及「地址：」「負責人：」「統一編號：」「立合約書人：」等欄位後面的內容；上方填寫的名稱也會遮掉。</li>
+              <li>自動遮罩：身分證字號、手機、Email、銀行帳號，以及「地址：」「負責人：」「統一編號：」「立合約書人：」「生日：」「LINE ID：」等欄位後面的內容；上方填寫的內容也會遮掉。</li>
               <li><strong>照片、掃描檔：</strong>瀏覽器讀不到文字，無法先遮罩，會先提醒你確認，再原樣交給 AI 辨識。</li>
               <li>本站不儲存任何檔案。AI 免費版的輸入可能被服務商用於改進產品，請只用去識別化的資料。</li>
             </ul>
@@ -1251,22 +1252,30 @@ ${riskList}
     }
 
     // ---------- 個資遮罩（送出前在瀏覽器執行） ----------
-    // 1. 使用者填的名稱 → [我方]／[對方]
+    // 1. 使用者填的名稱 → [我方]／[對方]；其他要遮掉的內容 → [已遮罩]
     // 2. 欄位標籤後的內容（地址：、負責人：、統一編號：、立合約書人：……）
     // 3. 固定格式：身分證字號、手機、Email、銀行帳號
     const MASK_LABELS = ['立合約書人', '立約人', '立書人', '姓名', '公司名稱', '負責人', '代表人', '聯絡人', '承辦人', '戶名',
-      '地址', '住址', '戶籍地址', '通訊地址', '聯絡地址', '營業地址', '統一編號', '統編', '身分證字號', '身分證統一編號', '電話', '手機', '帳號', '帳戶'];
+      '地址', '住址', '戶籍地址', '戶籍地', '生日', '出生年月日', '出生日期', 'LINE ID', 'Line ID', 'LINE帳號', '通訊地址', '聯絡地址', '營業地址', '統一編號', '統編', '身分證字號', '身分證統一編號', '電話', '手機', '帳號', '帳戶'];
     function getMaskNames() {
       const split = id => (document.getElementById(id)?.value || '').split(/[,，、;；\n]/).map(s => s.trim()).filter(s => s.length >= 2);
-      return { self: split('mask-names-self'), other: split('mask-names-other') };
+      return { self: split('mask-names-self'), other: split('mask-names-other'), extra: split('mask-names-extra') };
     }
     function applyMasks(text, wrap) {
       let s = String(text);
       const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const names = getMaskNames();
-      [['self', '我方'], ['other', '對方']].forEach(([k, label]) => {
-        names[k].sort((a, b) => b.length - a.length).forEach(n => { s = s.replace(new RegExp(esc(n), 'g'), wrap(label, true)); });
-      });
+      // 三個欄位合成一次比對，長的優先：避免地址裡的名稱先被換掉，也不會動到剛換好的標籤
+      const words = [['self', '我方'], ['other', '對方'], ['extra', '已遮罩']]
+        .flatMap(([k, label]) => names[k].map(n => [n, label]))
+        .sort((a, b) => b[0].length - a[0].length);
+      if (words.length) {
+        // 忽略空格（PDF 讀出的文字常在數字旁多出空格），「台／臺」視為相同
+        const norm = x => x.replace(/\s+/g, '').replace(/臺/g, '台');
+        const labelOf = new Map(words.map(([n, label]) => [norm(n), label]).reverse());
+        const loose = n => [...norm(n)].map(ch => ch === '台' ? '[台臺]' : esc(ch)).join('\\s*');
+        s = s.replace(new RegExp(words.map(w => loose(w[0])).join('|'), 'g'), n => wrap(labelOf.get(norm(n))));
+      }
       const labelRe = new RegExp(`(${MASK_LABELS.join('|')})(\\s*[：:]\\s*)(?!\\[|<span)([^\\n，,。；;<]{1,40})`, 'g');
       s = s.replace(labelRe, (m, l, sep) => `${l}${sep}${wrap('已遮罩')}`);
       s = s.replace(/(^|\n)(\s*(?:甲方|乙方)\s*[：:]\s*)(?!\[|<span)([^\n，,。；;<]{1,40})/g, (m, a, b) => `${a}${b}${wrap('已遮罩')}`);
