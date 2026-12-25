@@ -590,7 +590,7 @@
               <li>你賣課給消費者時，是消費者保護法上的「企業經營者」。</li>
               <li>網路購買原則上有 7 日解除權（消保法第 19 條）。</li>
               <li>電子書、線上影音等數位內容，要在<strong>結帳前告知</strong>並<strong>取得消費者同意</strong>，才能排除 7 日解除權（通訊交易解除權合理例外情事適用準則第 2 條）。</li>
-              <li>告知要清楚易懂、放在明顯的地方，不要只藏在長篇條款裡。</li>
+              <li>告知要用清楚易懂的文句（消保法第 18 條）；建議放在明顯的地方，不要只藏在長篇條款裡。</li>
               <li>直播、陪跑等分次提供的服務，建議約定「還沒提供的部分依比例退費」。</li>
             </ul>
             <button type="button" onclick="gotoGenerator('course')" class="btn btn-primary !py-1.5 !text-xs mt-3"><i data-lucide="file-signature" class="w-3.5 h-3.5"></i>產生課程購買與退費條款</button>
@@ -1622,6 +1622,10 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         claude: { ok: true, note: '文字一致', src: ['https://www.president.gov.tw/Portals/0/bulletins/paper/pdf/6906-1.pdf'] },
         uses: [{ label: '合約健檢｜關鍵字規則「無限期使用」', origin: '第一版', go: 'audit:rule' },
                { label: '糾紛導航｜作品被未經同意使用（說明、時間軸、通知函）', origin: '新增', go: 'dispute:copyright' }, AI_KB] },
+      { id: 'cpa18', title: '消費者保護法第 18 條第 1 項', kind: '條文', proposal: false, official: LAW_SITE('J0170001', '18'),
+        text: '企業經營者以通訊交易或訪問交易方式訂立契約時，應將下列資訊以清楚易懂之文句記載於書面，提供消費者：……四、商品或服務依第十九條第二項規定排除第十九條第一項解除權之適用。',
+        claude: { ok: true, note: '與全國法規資料庫開放資料（2026/12/11）文字一致；「放在明顯的地方」條文沒有寫，屬實務建議', src: [LAW_SITE('J0170001', '18')] },
+        uses: [{ label: '創業準備｜賣線上課程', origin: '新增', go: 'startup:course' }] },
       { id: 'cpa19', title: '消費者保護法第 19 條第 1 項', kind: '條文', proposal: true, official: LAW_SITE('J0170001', '19'),
         text: '通訊交易或訪問交易之消費者，得於收受商品或接受服務後七日內，以退回商品或書面通知方式解除契約，無須說明理由及負擔任何費用或對價。但通訊交易有合理例外情事者，不在此限。',
         claude: { ok: true, note: '文字一致', src: ['https://www.ey.gov.tw/Page/8F51FEE53AB45EA9/008d4919-f21e-4caa-90be-82d745cdf63f'] },
@@ -1947,7 +1951,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       '課程退費政策：未提供的部分依比例退費',
       'AI 工具確認可商用，並保留創作紀錄',
       '客戶資料不輸入免費 AI 工具，先去識別化',
-      '保存報價、交件、催款紀錄（接案報酬 2 年時效）'
+      '保存報價、交件、催款紀錄（承攬報酬 2 年時效）'
     ];
     const CHECKLIST_KEY = 'lawpocket_checklist';
     let checklistState = [];
