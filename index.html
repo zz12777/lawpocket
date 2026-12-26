@@ -62,10 +62,11 @@
     .dropzone-active { border-color: var(--blue) !important; background-color: var(--blue-soft) !important; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    #print-area { display: none; }
     @media print {
-      body * { visibility: hidden; }
-      #generated-contract-output, #generated-contract-output * { visibility: visible; }
-      #generated-contract-output { position: fixed; left: 0; top: 0; width: 100%; padding: 24px; background: white; }
+      body { display: block !important; background: white !important; }
+      body > *:not(#print-area) { display: none !important; }
+      #print-area { display: block; white-space: pre-line; color: black; font-size: 11pt; line-height: 1.6; }
     }
   </style>
 </head>
@@ -356,7 +357,7 @@
       <section id="tab-generator" class="tab-content hidden space-y-5">
         <div>
           <h2 class="text-2xl font-bold">合約範本</h2>
-          <p class="text-sm text-slate-600 mt-1">填寫欄位，即時產生合約草稿。</p>
+          <p class="text-sm text-slate-600 mt-1">填寫欄位，即時產生合約草稿。條款項目參考文化部《文化藝術工作者承攬暨委任契約之指導原則》整理；未經律師審閱，金額大或條件複雜時請先找律師看過。</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -382,6 +383,17 @@
             <div>
               <label class="label" for="gen-project">專案／課程名稱</label>
               <input type="text" id="gen-project" value="品牌形象短影音製作（含腳本與剪輯）" oninput="updateContractDraft()" class="input">
+            </div>
+
+            <div id="gen-work-fields" class="space-y-4">
+              <div>
+                <label class="label" for="gen-scope">工作內容與交付項目</label>
+                <textarea id="gen-scope" rows="2" oninput="updateContractDraft()" class="input">腳本 1 份、60 秒短影音 1 支（含剪輯與字幕）</textarea>
+              </div>
+              <div>
+                <label class="label" for="gen-due">交件日期</label>
+                <input type="date" id="gen-due" onchange="updateContractDraft()" class="input">
+              </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -425,7 +437,7 @@
               <div class="flex gap-1.5">
                 <button type="button" onclick="copyGeneratedContract()" class="btn btn-ghost !py-1.5 !px-3 !text-xs"><i data-lucide="copy" class="w-3.5 h-3.5"></i>複製</button>
                 <button type="button" onclick="downloadWordDoc()" class="btn btn-primary !py-1.5 !px-3 !text-xs"><i data-lucide="download" class="w-3.5 h-3.5"></i>Word</button>
-                <button type="button" onclick="window.print()" class="btn btn-ghost !py-1.5 !px-3 !text-xs"><i data-lucide="printer" class="w-3.5 h-3.5"></i>PDF</button>
+                <button type="button" onclick="printContract()" class="btn btn-ghost !py-1.5 !px-3 !text-xs"><i data-lucide="printer" class="w-3.5 h-3.5"></i>PDF</button>
               </div>
             </div>
             <div id="generated-contract-output" class="p-5 text-sm text-slate-800 leading-relaxed whitespace-pre-line"></div>
@@ -527,7 +539,9 @@
               <details id="loc-dispute-post" class="text-xs text-slate-600">
                 <summary>這是內文草稿，寄出前要做的事</summary>
                 <ul class="mt-2 space-y-1 list-disc pl-5">
-                  <li>這不是郵局的正式格式。要當<strong>存證信函</strong>寄，請把內文填進<a class="text-[#1E3A8A] underline" href="https://data.gov.tw/dataset/10495" target="_blank" rel="noopener">中華郵政的存證信函格式 ↗</a>，補上雙方姓名和地址，到郵局以掛號交寄。</li>
+                  <li><strong>這是內文，不是郵局的正式格式。</strong>要當存證信函寄，請填進<a class="text-[#1E3A8A] underline" href="https://data.gov.tw/dataset/10495" target="_blank" rel="noopener">中華郵政的存證信函格式 ↗</a>，一格一字，並在上方填寄件人、收件人的姓名和地址（公司要寫代表人）。</li>
+                  <li><strong>準備份數：</strong>每位收件人、自己、郵局各一份，內容要完全相同，寄件人簽名或蓋章，到郵局以掛號交寄。細節以郵局規定為準。</li>
+                  <li><strong>核對內容：</strong>要寫清楚事實、請求、期限和逾期的處理方式。催款草稿引用的是承攬規定；如果是顧問費或授權金，請刪掉「依民法第 505 條」。</li>
                   <li>郵局會留存副本 3 年當證據（郵件處理規則第 34 條）。建議加買回執，證明對方何時收到。</li>
                   <li>存證信函只證明「你寄了什麼」，沒有強制力，也不代表內容一定成立。</li>
                   <li>寄信催討只是暫時中斷時效：之後 6 個月內要起訴、聲請支付命令或聲請調解，否則視為不中斷（民法第 129、130 條）。</li>
@@ -1499,7 +1513,7 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
       const project = f.project || '＿＿＿＿';
       const agree = f.agree_date || '＿＿年＿＿月＿＿日';
       const deliver = f.deliver_date || '＿＿年＿＿月＿＿日';
-      return `敬啟者：\n緣本人（下稱承攬人）於 ${agree} 與 貴方透過通訊軟體約定承攬「${project}」，約定報酬總額為新臺幣（下同）${amount} 元整。本人已於 ${deliver} 交付工作成果。\n\n惟迄今 貴方仍未依民法第 505 條給付報酬。特發此函催告，請 貴方於函到後【7 日】內，將前開報酬匯入本人指定帳戶；逾期未付，本人將依法向調解委員會聲請調解或向法院聲請核發支付命令。仍盼 貴方於期限內處理，以免訟累。\n\n（本草稿依對話內容整理，寄出前請自行核對日期、金額與當事人資料。）`;
+      return `敬啟者：\n緣本人（下稱承攬人）於 ${agree} 與 貴方透過通訊軟體約定承攬「${project}」，約定報酬總額為新臺幣（下同）${amount} 元整。本人已於 ${deliver} 交付工作成果。\n\n惟迄今 貴方仍未依民法第 505 條給付報酬。特發此函催告，請 貴方於函到後【7 日】內，將前開報酬匯入本人帳戶（銀行：＿＿＿＿，帳號：＿＿＿＿）；逾期未付，本人將依法向調解委員會聲請調解或向法院聲請核發支付命令。仍盼 貴方於期限內處理，以免訟累。\n\n（本草稿依對話內容整理，寄出前請自行核對日期、金額與當事人資料。）`;
     }
 
     async function runAIDisputeAnalysis({ files, text }) {
@@ -2797,7 +2811,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
           note: null
         }
       ],
-      notice: "敬啟者：\n緣本人（下稱承攬人）於民國 115 年 8 月 10 日與 貴公司透過通訊軟體 LINE 約定承攬「主視覺插畫 3 張」設計案，約定報酬總額為新臺幣（下同）24,000 元整。本人已依約於同年 8 月 25 日交付全部工作物並經 貴公司確認收受無誤。\n\n惟迄今已近三個月，貴公司仍未依民法第 505 條給付報酬，經多次催告均未獲置理。特發此函催告，請 貴公司於函到後【7 日】內，將前開報酬 24,000 元匯入本人指定帳戶，逾期未付，本人將依法向調解委員會聲請調解或向法院聲請核發支付命令。仍盼 貴公司於期限內處理，以維雙方合作情誼並免訟累。"
+      notice: "敬啟者：\n緣本人（下稱承攬人）於民國 115 年 8 月 10 日與 貴公司透過通訊軟體 LINE 約定承攬「主視覺插畫 3 張」設計案，約定報酬總額為新臺幣（下同）24,000 元整。本人已依約於同年 8 月 25 日交付全部工作物並經 貴公司確認收受無誤。\n\n惟迄今已近三個月，貴公司仍未依民法第 505 條給付報酬，經多次催告均未獲置理。特發此函催告，請 貴公司於函到後【7 日】內，將前開報酬 24,000 元匯入本人帳戶（銀行：＿＿＿＿，帳號：＿＿＿＿），逾期未付，本人將依法向調解委員會聲請調解或向法院聲請核發支付命令。仍盼 貴公司於期限內處理，以維雙方合作情誼並免訟累。"
     };
 
     function switchChatInputMode(mode) {
@@ -2929,7 +2943,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       }
       setDisputeMode('unpaid');
       disputeFacts = { dispute_type: 'unpaid', amount: (extractAmount(raw) || '').replace(/,/g, '') || null };
-      const customNotice = `敬啟者：\n緣本人（下稱承攬人）與 貴方透過通訊軟體約定承攬合作專案，約定報酬總額為新臺幣 ${extractedAmount} 元整。本人已依約交付全部工作物。\n\n惟迄今 貴方仍未依民法第 505 條給付報酬，特發此函催告，請 貴方於函到後【7 日】內將前開報酬匯入本人指定帳戶，逾期未付，本人將依法聲請調解或向法院聲請核發支付命令。仍盼 貴方於期限內處理，以免訟累。`;
+      const customNotice = `敬啟者：\n緣本人（下稱承攬人）與 貴方透過通訊軟體約定承攬合作專案，約定報酬總額為新臺幣 ${extractedAmount} 元整。本人已依約交付全部工作物。\n\n惟迄今 貴方仍未依民法第 505 條給付報酬，特發此函催告，請 貴方於函到後【7 日】內將前開報酬匯入本人帳戶（銀行：＿＿＿＿，帳號：＿＿＿＿），逾期未付，本人將依法聲請調解或向法院聲請核發支付命令。仍盼 貴方於期限內處理，以免訟累。`;
 
       renderDisputeData({
         label: `已解析自訂對話文字（關鍵字比對，共 ${lines.length} 則訊息）`,
@@ -3004,7 +3018,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
 
     function copyNoticeDraft() {
       const text = document.getElementById('legal-notice-draft').textContent;
-      safeCopyToClipboard(text, '已複製草稿！');
+      safeCopyToClipboard(text.replace(/\n*（本草稿[^）]*）\s*$/, ''), '已複製草稿，寄出前請核對內容');
     }
 
     // ==============================================================
@@ -3018,6 +3032,11 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
       const ip = document.getElementById('gen-ip').value;
       const payment = document.getElementById('gen-payment').value;
       const tax = document.getElementById('gen-tax').value;
+
+      const scope = document.getElementById('gen-scope').value.trim() || '＿＿＿＿＿＿';
+      const dueRaw = document.getElementById('gen-due').value.split('-');
+      const due = dueRaw.length === 3 ? `民國 ${dueRaw[0] - 1911} 年 ${Number(dueRaw[1])} 月 ${Number(dueRaw[2])} 日` : '民國＿＿年＿＿月＿＿日';
+      document.getElementById('gen-work-fields').classList.toggle('hidden', type === 'course');
 
       const alertBox = document.getElementById('consumer-law-alert');
       const outputBox = document.getElementById('generated-contract-output');
@@ -3036,20 +3055,60 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         advisor: 'AI 顧問與企業內訓委任合約書'
       };
 
+      // 共用段落（承攬、授權、委任）
+      const intro = `立合約書人：＿＿＿＿＿＿（以下簡稱甲方）與 ＿＿＿＿＿＿（以下簡稱乙方）`;
+      const review = `【契約審閱】本合約於民國＿＿年＿＿月＿＿日交付雙方審閱，審閱期間至少 3 日。`;
+      const costs = `履行本合約所需之場地、器材、素材授權、交通、運送等費用，除已列入報酬者外，經甲方事前書面同意後，由甲方負擔。`;
+      const change = `一、本合約之變更或增補，應經雙方書面同意；電子郵件或通訊軟體之文字，經雙方明確同意者，亦屬書面。\n二、未經他方書面同意，任一方不得將本合約之權利義務轉讓第三人。`;
+      const breach = `一方違反本合約，經他方以書面定 7 日以上期限通知改正，逾期仍未改正者，他方得終止本合約，並請求損害賠償。`;
+      const court = `一、本合約以中華民國法律為準據法。\n二、因本合約所生爭議，雙方同意先本誠信協商；協商不成時，以臺灣＿＿＿地方法院為第一審管轄法院。\n三、本合約一式二份，由雙方各執一份為憑。`;
+      const party = (who) => `${who}：\n姓名／名稱：＿＿＿＿＿＿＿＿＿＿（簽章）\n代表人（公司適用）：＿＿＿＿＿＿\n身分證字號／統一編號：＿＿＿＿＿＿\n地址：＿＿＿＿＿＿＿＿＿＿＿＿\n電話／Email：＿＿＿＿＿＿＿＿`;
+      const sign = `${party('甲方')}\n\n${party('乙方')}\n\n中華民國＿＿＿年＿＿月＿＿日`;
+      const secrecy = `一、乙方得合理使用具合法商用授權之 AI 輔助工具。\n二、雙方對合作過程知悉之他方機密資訊負保密義務，本合約終止後亦同。乙方以 AI 工具處理甲方機密資料時，應先去識別化，並選用不以輸入資料訓練模型之工具。`;
+
       // AI 顧問／企業內訓屬委任（民法第 528 條），條款用語與承攬不同
       if (type === 'advisor') {
         const advisorIp = ip === 'non_exclusive'
-          ? `乙方為本案所撰寫之簡報、講義等資料，著作權仍屬乙方；甲方得於內部教育訓練目的範圍內重製利用，不得對外公開、販售或錄影轉售。`
+          ? `乙方為本案所撰寫之簡報、講義等資料，著作權仍屬乙方；甲方付清全部報酬後，得於 1 年內，於內部教育訓練目的範圍內重製利用，不得對外公開、販售或錄影轉售。`
           : `乙方為本案所撰寫之簡報、講義等資料，於甲方付清全部報酬之日起，著作財產權讓與甲方；乙方保留著作人格權，並得將非機密之一般性方法論用於其他案件。`;
-        outputBox.textContent = `【${titleMap[type]}】\n\n立合約書人：＿＿＿＿＿＿（以下簡稱甲方）與 ＿＿＿＿＿＿（以下簡稱乙方），甲方委任乙方處理下列事務，雙方議定條款如下（委任契約，民法第 528 條）：\n\n第一條（委任事項）：\n乙方為甲方提供「${project}」之顧問／教育訓練服務，具體服務範圍、時數與交付物以附件服務說明為準。\n\n第二條（報酬與給付方式）：\n報酬總額為新臺幣 ${price} 元整（${tax}）。\n給付條件：${payment}。若甲方遲延給付，應按週年利率 5% 計算遲延利息（比照民法第 203 條法定利率）。\n\n第三條（服務範圍外之追加）：\n超出附件服務說明之諮詢時數或交付物，雙方應另行協議追加費用；甲方臨時取消已排定之課程或會議，應依取消時點支付一定比例之報酬。\n\n第四條（成果與講義之權利歸屬）：\n${advisorIp}\n\n第五條（AI 工具使用與保密義務）：\n乙方得合理使用具合法商用授權之 AI 輔助工具；甲方提供之機密資料，僅得於經去識別化處理且不以輸入資料訓練模型之工具中使用。雙方對執行過程知悉之商業機密負保密義務。\n\n第六條（損害賠償上限）：\n除故意或重大過失外，乙方因本契約所負損害賠償責任，以本契約報酬總額為上限，且不包括間接損失及所失利益。\n\n第七條（合意管轄）：\n因本合約所生爭議，雙方同意先本誠信協商；協商不成時，以臺灣＿＿＿地方法院為第一審管轄法院。`;
+        outputBox.textContent = [`【${titleMap[type]}】`, review,
+          `${intro}，甲方委任乙方處理下列事務，雙方議定條款如下（委任契約，民法第 528 條）：`,
+          `第一條（委任事項）：\n乙方為甲方提供「${project}」之顧問／教育訓練服務，服務內容、時數與交付項目為：${scope}。未列明者，不在本合約範圍。`,
+          `第二條（報酬與給付方式）：\n報酬總額為新臺幣 ${price} 元整（${tax}）。\n給付條件：${payment}。若甲方遲延給付，應按週年利率 5% 計算遲延利息（比照民法第 203 條法定利率）。`,
+          `第三條（合約期間與完成期限）：\n一、本合約自雙方簽署之日起生效，至雙方義務履行完畢之日止。\n二、乙方應於${due}前完成服務。因甲方遲延提供資料、變更需求或不可抗力致延誤者，期限順延。`,
+          `第四條（服務範圍外之追加與改期）：\n超出第一條之諮詢時數或交付項目，雙方應另行協議追加費用；甲方臨時取消已排定之課程或會議，應依取消時點支付該次報酬之＿＿%。`,
+          `第五條（成果與講義之權利歸屬）：\n${advisorIp}`,
+          `第六條（AI 工具使用與保密義務）：\n${secrecy}`,
+          `第七條（費用負擔）：\n${costs}`,
+          `第八條（損害賠償上限）：\n除故意或重大過失外，乙方因本合約所負損害賠償責任，以本合約報酬總額為上限，且不包括間接損失及所失利益。`,
+          `第九條（終止與結算）：\n一、任一方得以書面終止本合約；甲方應給付乙方已完成服務部分之報酬。於不利於他方之時期終止者，應賠償他方因此所受之損害，但因非可歸責於該方之事由致不得不終止者，不在此限。\n二、${breach}`,
+          `第十條（合約變更與轉讓）：\n${change}`,
+          `第十一條（準據法、管轄與份數）：\n${court}`, sign].join('\n\n');
         return;
       }
 
       const ipClause = ip === 'non_exclusive'
-        ? `乙方保留本專案工作物之著作人格權及著作財產權，並於甲方付清全部報酬後，非專屬授權甲方於「合約生效日起 1 年內」，於甲方官方網站及社群平台公開傳輸及重製利用；期滿或欲用於商業廣告投放，雙方應另議授權費用。`
+        ? `乙方保留本專案工作物之著作人格權及著作財產權。甲方付清全部報酬後，乙方非專屬授權甲方自付清之日起 1 年內，於甲方官方網站及社群平台公開傳輸及重製利用；期滿或欲用於商業廣告投放，雙方應另議授權費用。`
         : `乙方保留著作人格權；於甲方依約付清全部報酬之日，本專案工作物之著作財產權始讓與甲方。在甲方未付清全額款項前，甲方不得對外公開使用或發表該工作物。`;
 
-      outputBox.textContent = `【${titleMap[type] || '合作合約書'}】\n\n立合約書人：＿＿＿＿＿＿（以下簡稱甲方）與 ＿＿＿＿＿＿（以下簡稱乙方），雙方秉持誠信原則，議定條款如下：\n\n第一條（合作標的）：\n乙方為甲方執行「${project}」。\n\n第二條（報酬總額與給付方式）：\n本專案報酬總額為新臺幣 ${price} 元整（${tax}）。\n付款與驗收條件：${payment}。若甲方遲延給付報酬，應按週年利率 5% 計算遲延利息（比照民法第 203 條法定利率）。\n\n第三條（修改次數與範圍）：\n乙方交付初稿後，提供免費修改上限為【${revisions}】（限原定企劃架構內之微調）。若超過約定次數或變更原定需求，雙方應另行協議追加費用與交件順延日數。\n\n第四條（智慧財產權歸屬）：\n${ipClause}\n\n第五條（AI 工具使用與保密義務）：\n乙方得於執行過程中合理使用具備合法商用授權之 AI 輔助工具，並保證人類創作部分絕無抄襲。雙方對合作過程知悉之商業機密負保密義務，惟經去識別化處理且不留存訓練資料之工具不在此限。\n\n第六條（合意管轄）：\n因本合約所生爭議，雙方同意先本誠信協商；協商不成時，以臺灣＿＿＿地方法院為第一審管轄法院。`;
+      outputBox.textContent = [`【${titleMap[type] || '合作合約書'}】`, review,
+        `${intro}，雙方秉持誠信原則，議定條款如下：`,
+        `第一條（合作標的與工作內容）：\n乙方為甲方執行「${project}」，工作內容與交付項目為：${scope}。未列明者，不在本合約範圍。`,
+        `第二條（報酬總額與給付方式）：\n本專案報酬總額為新臺幣 ${price} 元整（${tax}）。\n付款與驗收條件：${payment}。若甲方遲延給付報酬，應按週年利率 5% 計算遲延利息（比照民法第 203 條法定利率）。`,
+        `第三條（合約期間與交付期限）：\n一、本合約自雙方簽署之日起生效，至雙方義務履行完畢之日止。\n二、乙方應於${due}前交付。因甲方遲延提供資料、變更需求或不可抗力致延誤者，期限順延。`,
+        `第四條（修改次數與範圍）：\n乙方交付初稿後，提供免費修改上限為【${revisions}】（限原定企劃架構內之微調）。若超過約定次數或變更原定需求，雙方應另行協議追加費用與交件順延日數。`,
+        `第五條（智慧財產權歸屬）：\n一、${ipClause}\n二、乙方保證交付之工作物未故意抄襲或侵害他人權利；甲方提供之素材，由甲方保證有權使用。`,
+        `第六條（AI 工具使用與保密義務）：\n${secrecy}`,
+        `第七條（費用負擔）：\n${costs}`,
+        `第八條（終止與結算）：\n一、甲方於工作完成前終止本合約者，應以書面通知乙方，按乙方已完成之工作給付報酬，並賠償乙方因終止所生之損害。\n二、${breach}`,
+        `第九條（合約變更與轉讓）：\n${change}`,
+        `第十條（準據法、管轄與份數）：\n${court}`, sign].join('\n\n');
+    }
+
+    // 列印／存 PDF：把合約放進獨立區塊，長合約可以跨頁
+    function printContract() {
+      document.getElementById('print-area').textContent = document.getElementById('generated-contract-output').textContent;
+      window.print();
     }
 
     function copyGeneratedContract() {
@@ -3058,11 +3117,11 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
     }
 
     function downloadWordDoc() {
-      const content = document.getElementById('generated-contract-output').textContent;
+      const content = escapeHTML(document.getElementById('generated-contract-output').textContent).replace(/\n/g, '<br>');
       const htmlContent = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
         <head><meta charset='utf-8'><title>LawPocket 合約草案</title></head>
-        <body style="font-family: 'Microsoft JhengHei', sans-serif; line-height: 1.8; white-space: pre-line;">${content}</body>
+        <body style="font-family: 'Microsoft JhengHei', sans-serif; line-height: 1.8;">${content}</body>
         </html>`;
       const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
@@ -3133,5 +3192,6 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
     });
   </script>
 
+<div id="print-area" aria-hidden="true"></div>
 </body>
 </html>
