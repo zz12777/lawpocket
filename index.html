@@ -437,7 +437,7 @@
       <section id="tab-dispute" class="tab-content hidden space-y-5">
         <div>
           <h2 class="text-2xl font-bold">糾紛導航</h2>
-          <p class="text-sm text-slate-600 mt-1">上傳對話截圖，整理成證據時間軸與存證信函草稿。</p>
+          <p class="text-sm text-slate-600 mt-1">上傳對話截圖，整理成證據時間軸與信函草稿。可處理：拖欠款項、作品被盜用、額外修改不加價、單方取消、對方沒履約。</p>
           <p id="loc-dispute-limit" class="text-xs text-[#C2410C] font-semibold mt-2 flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i>承攬報酬 2 年內要請求，否則可能罹於時效（民法第 127 條第 7 款）</p>
         </div>
 
@@ -513,11 +513,64 @@
                 <h3 id="dispute-step1-title" class="font-bold">① 存證信函草稿</h3>
                 <button type="button" onclick="copyNoticeDraft()" class="btn btn-primary !py-1.5 !px-3 !text-xs"><i data-lucide="copy" class="w-3.5 h-3.5"></i>複製</button>
               </div>
+              <label class="block text-xs text-slate-600" for="dispute-type-select">糾紛類型（判斷錯了可以自己改）
+                <select id="dispute-type-select" onchange="changeDisputeType(this.value)" class="input mt-1">
+                  <option value="unpaid">拖欠款項</option>
+                  <option value="unauthorized_use">作品被未經同意使用或超出範圍使用</option>
+                  <option value="scope_creep">大量額外修改、不加價</option>
+                  <option value="cancelled">對方單方面取消合作</option>
+                  <option value="no_performance">對方沒履約或失聯</option>
+                  <option value="other">其他</option>
+                </select>
+              </label>
               <div id="legal-notice-draft" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 leading-relaxed whitespace-pre-line"></div>
+              <details id="loc-dispute-post" class="text-xs text-slate-600">
+                <summary>這是內文草稿，寄出前要做的事</summary>
+                <ul class="mt-2 space-y-1 list-disc pl-5">
+                  <li>這不是郵局的正式格式。要當<strong>存證信函</strong>寄，請把內文填進<a class="text-[#1E3A8A] underline" href="https://data.gov.tw/dataset/10495" target="_blank" rel="noopener">中華郵政的存證信函格式 ↗</a>，補上雙方姓名和地址，到郵局以掛號交寄。</li>
+                  <li>郵局會留存副本 3 年當證據（郵件處理規則第 34 條）。建議加買回執，證明對方何時收到。</li>
+                  <li>存證信函只證明「你寄了什麼」，沒有強制力，也不代表內容一定成立。</li>
+                  <li>寄信催討只是暫時中斷時效：之後 6 個月內要起訴、聲請支付命令或聲請調解，否則視為不中斷（民法第 129、130 條）。</li>
+                  <li>通知函可以用 Email 或訊息寄，請保留寄送紀錄。</li>
+                </ul>
+              </details>
             </div>
 
             <div class="card p-5 space-y-2.5 text-sm">
               <h3 id="dispute-step2-title" class="font-bold">② 對方仍不付款？</h3>
+              <details id="loc-dispute-unpaid" class="hidden" open>
+                <summary>先確認這些證據</summary>
+                <ul class="mt-2 space-y-1 list-disc pl-5 text-xs text-slate-700">
+                  <li>約定報酬、同意、交件、催款的對話都截圖保存。</li>
+                  <li>先看約定的付款日；沒有約定時，承攬報酬在交付時給付（民法第 505 條第 1 項）。</li>
+                </ul>
+              </details>
+              <details id="loc-dispute-scope" class="hidden" open>
+                <summary>對方一直要求改</summary>
+                <ul class="mt-2 space-y-1 list-disc pl-5 text-xs text-slate-700">
+                  <li>先找出原本約定的內容、修改次數，對照這次的要求。</li>
+                  <li>約定以外的工作，先報價並取得對方文字同意，再開始做。</li>
+                  <li>依情形不是免費會做的工作，視為對方同意付報酬（民法第 491 條第 1 項），但仍要看個案。</li>
+                  <li>下次簽約寫明免費修改次數與加價方式。</li>
+                </ul>
+              </details>
+              <details id="loc-dispute-cancel" class="hidden" open>
+                <summary>對方單方面取消</summary>
+                <ul class="mt-2 space-y-1 list-disc pl-5 text-xs text-slate-700">
+                  <li>先看合約有沒有取消、訂金或違約金的約定，有約定先照約定。</li>
+                  <li>承攬：工作完成前對方可以終止，但要賠償你因此受的損害（民法第 511 條）。顧問、內訓等委任適用民法第 549 條。</li>
+                  <li>保存已完成的檔案、工時和支出單據，用來算金額。</li>
+                </ul>
+              </details>
+              <details id="loc-dispute-breach" class="hidden" open>
+                <summary>對方沒做到約定的事或失聯</summary>
+                <ul class="mt-2 space-y-1 list-disc pl-5 text-xs text-slate-700">
+                  <li>先找出雙方約定要做什麼、什麼時候完成。</li>
+                  <li>沒約定期限時，要先催告，對方才開始負遲延責任（民法第 229 條第 2 項）。</li>
+                  <li>定期限催告後仍不履行，才能解除契約（民法第 254 條）。</li>
+                  <li>互惠合作（沒有付錢）也可以是契約，請保存對話。</li>
+                </ul>
+              </details>
               <details id="loc-dispute-copyright" class="hidden" open>
                 <summary>作品被未經同意使用</summary>
                 <ul class="mt-2 text-xs text-slate-600 space-y-1 list-disc pl-5">
@@ -1358,54 +1411,95 @@ ${riskList}
     }
 
     // ---------- 糾紛導航：對話證據時間軸 ----------
-    const DISPUTE_PROMPT = `你是「LawPocket 口袋法務」的證據整理助理。使用者是台灣的接案者或創作者，提供與業主／品牌的 LINE／IG 對話截圖或文字。
+    const DISPUTE_PROMPT = `你是「LawPocket 口袋法務」的證據整理助理。使用者是台灣的接案者或創作者，提供與業主／品牌／合作對象的 LINE／IG 對話截圖或文字。
 請只根據對話內容整理，不要補充對話中沒有的事實；看不清楚或沒有的資訊填 null。
 姓名、電話、帳號請改成「[已遮罩]」。
 
-dispute_type 只能是：unpaid（拖欠報酬）、unauthorized_use（作品被對方未經同意使用，例如自行發布、轉載、剪輯）、other。
-stage 只能是：quote（報價／合作條件）、agree（雙方同意）、deliver（交件／提供作品）、misuse（對方未經同意使用作品）、demand（催款或要求對方處理）、other（其他說明或回應）。
+dispute_type 只能是：unpaid（拖欠報酬）、unauthorized_use（作品被對方未經同意使用，例如自行發布、轉載、剪輯、超出約定範圍投放廣告）、scope_creep（對方要求約定以外的大量修改或追加工作，卻不加價）、cancelled（對方單方面取消合作或終止契約）、no_performance（對方沒有做到約定的事，例如收了服務或商品卻不交作品、失去聯絡）、other（以上都不是）。同時有多種時，選使用者目前最主要的請求；已交件而對方沒付錢，優先選 unpaid。
+stage 只能是：quote（報價／合作條件）、agree（雙方同意）、deliver（交件／提供作品）、misuse（對方未經同意使用作品）、change（對方要求額外修改或追加）、cancel（對方取消合作）、breach（對方沒有履行約定或失聯）、demand（催款或要求對方處理）、other（其他說明或回應）。
 speaker 只能是：me（使用者本人）、client（業主／品牌）、unknown。
 quote 欄位請照抄對話原文中的一句關鍵句（30 字以內），不要改寫。
 summary 只寫這句話在糾紛中代表什麼（20 字以內），例如「對方承認已自行發布」「對方詢問授權價格」「我方說明約定只在平台上線」；不要重述或推測原句沒說的內容，沒有特別意義時填空字串。
 只挑出對釐清糾紛有幫助的訊息，寒暄或重複的訊息不用列。
 agreed_scope：對話中雙方約定的作品使用方式（例如「只在平台上線」），沒有提到填 null。
 used_where：對方在哪裡使用了作品（例如「IG、Threads」），沒有填 null。
+extra_request：對方要求的額外修改或追加內容（40 字以內），沒有填 null。
+cancel_date：對方通知取消的日期，沒有填 null。
+work_done：取消前使用者已完成的工作（40 字以內），沒有填 null。
+obligation：對方約定要做、但沒做到的事（40 字以內），沒有填 null。
+due_date：約定的完成日期，沒有填 null。
 escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國或刑事問題時為 true。
 
 只輸出 JSON：
-{"dispute_type":"unpaid|unauthorized_use|other","project":"案件或作品名稱或 null","amount":數字或null,"agree_date":"YYYY/MM/DD 或 null","deliver_date":"YYYY/MM/DD 或 null","agreed_scope":null,"used_where":null,"events":[{"datetime":"","speaker":"","stage":"","summary":"","quote":""}],"escalate":false,"escalate_reason":""}`;
+{"dispute_type":"unpaid|unauthorized_use|scope_creep|cancelled|no_performance|other","project":"案件或作品名稱或 null","amount":數字或null,"agree_date":"YYYY/MM/DD 或 null","deliver_date":"YYYY/MM/DD 或 null","agreed_scope":null,"used_where":null,"extra_request":null,"cancel_date":null,"work_done":null,"obligation":null,"due_date":null,"events":[{"datetime":"","speaker":"","stage":"","summary":"","quote":""}],"escalate":false,"escalate_reason":""}`;
 
     const STAGE_STYLE = {
       quote:   { label: '報價／合作條件', color: 'bg-[#1E3A8A]', textColor: 'text-[#1E3A8A]', boxClass: 'bg-slate-50 border-slate-200', note: null },
       agree:   { label: '雙方同意（契約成立）', color: 'bg-[#1E3A8A]', textColor: 'text-[#1E3A8A]', boxClass: 'bg-blue-50 border-blue-200', note: '✓ 法律意義：雙方對工作內容與報酬意思表示一致，契約即可成立（民法第 153 條）。' },
       deliver: { label: '正式交稿', color: 'bg-[#1E3A8A]', textColor: 'text-[#1E3A8A]', boxClass: 'bg-slate-50 border-slate-200', note: null },
       misuse:  { label: '對方未經同意使用作品', color: 'bg-[#C2410C]', textColor: 'text-[#C2410C]', boxClass: 'bg-orange-50 border-orange-200', note: '依著作權法第 37 條第 1 項，授權範圍依雙方約定；約定不明的部分，推定為未授權。' },
+      change:  { label: '對方要求額外修改', color: 'bg-[#C2410C]', textColor: 'text-[#C2410C]', boxClass: 'bg-orange-50 border-orange-200', note: null },
+      cancel:  { label: '對方取消合作', color: 'bg-[#C2410C]', textColor: 'text-[#C2410C]', boxClass: 'bg-orange-50 border-orange-200', note: null },
+      breach:  { label: '對方沒有履行約定', color: 'bg-[#C2410C]', textColor: 'text-[#C2410C]', boxClass: 'bg-orange-50 border-orange-200', note: null },
       demand:  { label: '催款／要求處理', color: 'bg-[#C2410C]', textColor: 'text-[#C2410C]', boxClass: 'bg-orange-50 border-orange-200', note: null },
       other:   { label: '其他對話', color: 'bg-slate-400', textColor: 'text-slate-600', boxClass: 'bg-slate-50 border-slate-200', note: null }
     };
 
-    // 依糾紛類型切換 ①② 區塊的標題與下一步
+    // 糾紛類型：標題、下一步要顯示的說明
+    const DISPUTE_TYPES = {
+      unpaid:           { step1: '① 存證信函草稿（催款）', step2: '② 對方仍不付款？', tip: 'loc-dispute-unpaid', money: true },
+      unauthorized_use: { step1: '① 通知函草稿（要求移除或補授權）', step2: '② 對方仍不處理？', tip: 'loc-dispute-copyright', money: false },
+      scope_creep:      { step1: '① 通知函草稿（追加工作先談費用）', step2: '② 對方仍不處理？', tip: 'loc-dispute-scope', money: false },
+      cancelled:        { step1: '① 通知函草稿（要求結算）', step2: '② 對方不願結算？', tip: 'loc-dispute-cancel', money: true },
+      no_performance:   { step1: '① 存證信函草稿（催告履行）', step2: '② 對方仍不履行？', tip: 'loc-dispute-breach', money: false },
+      other:            { step1: '① 通知函草稿', step2: '② 對方仍不處理？', tip: null, money: false }
+    };
+    let disputeFacts = {};
     function setDisputeMode(type) {
-      const isUse = type === 'unauthorized_use';
-      document.getElementById('dispute-step1-title').textContent = isUse ? '① 通知函草稿（要求移除或補授權）' : '① 存證信函草稿';
-      document.getElementById('dispute-step2-title').textContent = isUse ? '② 對方仍不處理？' : '② 對方仍不付款？';
-      document.getElementById('loc-dispute-payorder').classList.toggle('hidden', isUse);
-      document.getElementById('loc-dispute-copyright').classList.toggle('hidden', !isUse);
+      const t = DISPUTE_TYPES[type] ? type : 'other';
+      const d = DISPUTE_TYPES[t];
+      document.getElementById('dispute-step1-title').textContent = d.step1;
+      document.getElementById('dispute-step2-title').textContent = d.step2;
+      document.getElementById('dispute-type-select').value = t;
+      Object.values(DISPUTE_TYPES).forEach(x => { if (x.tip) document.getElementById(x.tip).classList.toggle('hidden', x.tip !== d.tip); });
+      document.getElementById('loc-dispute-payorder').classList.toggle('hidden', !d.money);
+    }
+    // 使用者自己改糾紛類型：用同一份事實重新產生草稿
+    function changeDisputeType(type) {
+      setDisputeMode(type);
+      document.getElementById('legal-notice-draft').textContent = buildNoticeFromFacts({ ...disputeFacts, dispute_type: type });
+      showToast('已依糾紛類型更新草稿，請核對內容');
     }
 
     function buildNoticeFromFacts(f) {
+      disputeFacts = f;
+      const B = '＿＿＿＿', D = '＿＿年＿＿月＿＿日', P = f.project || B;
+      const END = '\n\n（本草稿依對話內容整理，寄出前請自行核對日期、事實與當事人資料。）';
+      const MEDIATE = '逾期未處理，本人將依法聲請調解或提起訴訟。仍盼雙方以協商方式圓滿處理。';
+      if (f.dispute_type === 'scope_creep') {
+        return `敬啟者：\n本人於 ${f.agree_date || D} 與 貴方約定製作「${P}」，雙方約定之工作內容與修改範圍為：${f.agreed_scope || B}。\n\n惟 貴方另要求：${f.extra_request || B}。上述要求已超出原約定範圍，雙方尚未議定費用與交件時程。\n\n請 貴方於函到後【7 日】內，與本人書面確認追加工作之費用與時程。確認前，本人將依原約定範圍履行。仍盼雙方以協商方式圓滿處理。${END}`;
+      }
+      if (f.dispute_type === 'cancelled') {
+        return `敬啟者：\n本人於 ${f.agree_date || D} 與 貴方約定承攬「${P}」，約定報酬為新臺幣 ${f.amount ? Number(f.amount).toLocaleString('zh-TW') : B} 元。貴方於 ${f.cancel_date || D} 通知取消合作。\n\n依民法第 511 條，工作未完成前，定作人得隨時終止契約，但應賠償承攬人因契約終止而生之損害。本人於 貴方取消前，已完成：${f.work_done || B}。\n\n請 貴方於函到後【7 日】內，與本人結算已完成部分之報酬及因終止所生之損害，金額為新臺幣 ${B} 元（請附明細）。${MEDIATE}${END}`;
+      }
+      if (f.dispute_type === 'no_performance') {
+        return `敬啟者：\n本人於 ${f.agree_date || D} 與 貴方就「${P}」達成約定，貴方應於 ${f.due_date || D} 前完成：${f.obligation || B}。\n\n惟迄今 貴方仍未履行。特發此函催告，請 貴方於函到後【7 日】內履行；逾期仍未履行，本人將依民法第 254 條解除契約，並保留請求損害賠償之權利。${END}`;
+      }
+      if (f.dispute_type === 'other') {
+        return `敬啟者：\n本人與 貴方就「${P}」合作發生爭議，事實經過如下：\n${B}（請依時間軸填寫日期與經過）\n\n本人請求 貴方：${B}。\n\n請 貴方於函到後【7 日】內回覆處理方式。${MEDIATE}${END}`;
+      }
       if (f.dispute_type === 'unauthorized_use') {
         const work = f.project || '＿＿＿＿';
         const deliver = f.deliver_date || '＿＿年＿＿月＿＿日';
         const scope = f.agreed_scope || '＿＿＿＿';
         const where = f.used_where || '＿＿＿＿';
-        return `敬啟者：\n本人於 ${deliver} 依雙方合作約定，將「${work}」提供予 貴方。雙方約定之使用方式為：${scope}。\n\n惟 貴方未經本人同意，於 ${where} 自行發布上述作品。依著作權法第 37 條第 1 項，授權利用之範圍依當事人之約定，約定不明之部分推定為未授權。\n\n請 貴方於函到後【7 日】內，移除上述未經同意發布之內容，或與本人另行協議授權範圍與授權費用。仍盼雙方以協商方式圓滿處理。\n\n（本草稿由 AI 依對話內容整理，寄出前請自行核對日期、作品與當事人資料。）`;
+        return `敬啟者：\n本人於 ${deliver} 依雙方合作約定，將「${work}」提供予 貴方。雙方約定之使用方式為：${scope}。\n\n惟 貴方未經本人同意，於 ${where} 自行發布上述作品。依著作權法第 37 條第 1 項，授權利用之範圍依當事人之約定，約定不明之部分推定為未授權。\n\n請 貴方於函到後【7 日】內，移除上述未經同意發布之內容，或與本人另行協議授權範圍與授權費用。仍盼雙方以協商方式圓滿處理。\n\n（本草稿依對話內容整理，寄出前請自行核對日期、作品與當事人資料。）`;
       }
       const amount = f.amount ? Number(f.amount).toLocaleString('zh-TW') : '＿＿＿＿';
       const project = f.project || '＿＿＿＿';
       const agree = f.agree_date || '＿＿年＿＿月＿＿日';
       const deliver = f.deliver_date || '＿＿年＿＿月＿＿日';
-      return `敬啟者：\n緣本人（下稱承攬人）於 ${agree} 與 貴方透過通訊軟體約定承攬「${project}」，約定報酬總額為新臺幣（下同）${amount} 元整。本人已於 ${deliver} 交付工作成果。\n\n惟迄今 貴方仍未依民法第 505 條給付報酬。特發此函催告，請 貴方於函到後【7 日】內，將前開報酬匯入本人指定帳戶；逾期未付，本人將依法向調解委員會聲請調解或向法院聲請核發支付命令。仍盼 貴方於期限內處理，以免訟累。\n\n（本草稿由 AI 依對話內容整理，寄出前請自行核對日期、金額與當事人資料。）`;
+      return `敬啟者：\n緣本人（下稱承攬人）於 ${agree} 與 貴方透過通訊軟體約定承攬「${project}」，約定報酬總額為新臺幣（下同）${amount} 元整。本人已於 ${deliver} 交付工作成果。\n\n惟迄今 貴方仍未依民法第 505 條給付報酬。特發此函催告，請 貴方於函到後【7 日】內，將前開報酬匯入本人指定帳戶；逾期未付，本人將依法向調解委員會聲請調解或向法院聲請核發支付命令。仍盼 貴方於期限內處理，以免訟累。\n\n（本草稿依對話內容整理，寄出前請自行核對日期、金額與當事人資料。）`;
     }
 
     async function runAIDisputeAnalysis({ files, text }) {
@@ -1429,7 +1523,9 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
         const events = Array.isArray(r.events) ? r.events : [];
         if (events.length === 0) throw new Error('AI 沒有從對話中找到可用的事件。');
         const isUse = r.dispute_type === 'unauthorized_use';
-        const speakerName = { me: '我', client: isUse ? '品牌方' : '業主', unknown: '' };
+        const isPay = r.dispute_type === 'unpaid';
+        const other = isUse ? '品牌方' : (isPay ? '業主' : '對方');
+        const speakerName = { me: '我', client: other, unknown: '' };
         let prevTime = null;
         let misuseShown = false;
         const nodes = events.map(ev => {
@@ -1439,8 +1535,8 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
           if (keepMisuse) misuseShown = true;
           // demand／other 依說話者標示，避免「催款／要求處理」套在每一句
           if ((isUse && !keepMisuse) || ev.stage === 'demand' || ev.stage === 'other' || !STAGE_STYLE[ev.stage]) {
-            if (ev.speaker === 'me') st = { ...STAGE_STYLE.other, label: isUse ? '我方說明' : (ev.stage === 'demand' ? '我方催款' : '我方說明'), color: 'bg-[#1E3A8A]', textColor: 'text-[#1E3A8A]' };
-            else if (ev.speaker === 'client') st = { ...STAGE_STYLE.other, label: isUse ? '品牌方回應' : '業主回應', color: 'bg-[#C2410C]', textColor: 'text-[#C2410C]', boxClass: 'bg-orange-50 border-orange-200' };
+            if (ev.speaker === 'me') st = { ...STAGE_STYLE.other, label: isUse ? '我方說明' : (ev.stage === 'demand' ? (isPay ? '我方催款' : '我方要求處理') : '我方說明'), color: 'bg-[#1E3A8A]', textColor: 'text-[#1E3A8A]' };
+            else if (ev.speaker === 'client') st = { ...STAGE_STYLE.other, label: `${other}回應`, color: 'bg-[#C2410C]', textColor: 'text-[#C2410C]', boxClass: 'bg-orange-50 border-orange-200' };
           }
           const time = ev.datetime || '時間未辨識';
           const timeShown = time === prevTime ? '' : `${time}｜`;
@@ -1469,7 +1565,7 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
         document.getElementById('dispute-analysis-usage').textContent = usage.text;
         document.getElementById('dispute-analysis').classList.remove('hidden');
         if (typeof maybeEscalate === 'function') maybeEscalate(!!r.escalate || (r.amount && Number(r.amount) > 100000), r.escalate_reason || '');
-        showToast(isUse ? 'AI 判斷：作品被未經同意使用，已整理時間軸與通知函草稿' : 'AI 已整理證據時間軸與存證信函草稿！');
+        showToast(isUse ? 'AI 判斷：作品被未經同意使用，已整理時間軸與通知函草稿' : 'AI 已整理證據時間軸與信函草稿；類型不對可以自己改');
       } catch (err) {
         timeline.innerHTML = `<div class="pl-6 text-sm text-[#C2410C]">AI 分析失敗：${escapeHTML(err.message)}</div>`;
         showToast('AI 分析失敗');
@@ -1499,7 +1595,7 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
     const INTENT_LABEL = { audit: '合約健檢', generator: '合約範本', dispute: '糾紛導航', startup: '創業準備' };
 
     function ruleIntent(text) {
-      if (/拖欠|欠款|沒付|不付|催款|已讀不回|存證|調解|支付命令|盜用|糾紛/.test(text)) return 'dispute';
+      if (/拖欠|欠款|沒付|不付|催款|已讀不回|存證|調解|支付命令|盜用|糾紛|取消合作|一直改|失聯|聯絡不上/.test(text)) return 'dispute';
       if (/範本|擬|寫一份|沒有合約|退費政策|購買條款/.test(text)) return 'generator';
       if (/創業|開店|合夥|租約|貸款|鳳凰|飛雁/.test(text)) return 'startup';
       return 'audit';
@@ -1515,7 +1611,7 @@ escalate：金額超過新臺幣 10 萬元、已提到提告或律師、跨國�
         try {
           const r = await callGemini([{ text: maskPIIPlain(text) }],
             `你是「LawPocket 口袋法務」的意圖分流器。依使用者描述，選出最適合的功能：
-audit（簽約前看合約風險）、generator（需要產生合約範本或課程退費條款）、dispute（已發生拖欠款、盜用等糾紛）、startup（創業、開店、合夥、租約、創業資源）。
+audit（簽約前看合約風險）、generator（需要產生合約範本或課程退費條款）、dispute（已發生糾紛，例如拖欠款、盜用、額外修改不加價、單方取消、對方失聯）、startup（創業、開店、合夥、租約、創業資源）。
 escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事問題時為 true。
 只輸出 JSON：{"intent":"audit|generator|dispute|startup","reason":"一句話說明","escalate":false,"escalate_reason":""}`);
           intent = INTENT_LABEL[r.intent] ? r.intent : ruleIntent(text);
@@ -1625,6 +1721,30 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         text: '左列各款請求權，因二年間不行使而消滅：……七、技師、承攬人之報酬及其墊款。',
         claude: { ok: true, note: '文字一致', src: ['https://laws.gov.taipei/Law/Interpretation/RelatedLaw/FE027476'] },
         uses: [{ label: '糾紛導航｜2 年時效提醒', origin: '第一版', go: 'dispute:limit' }, AI_KB] },
+      { id: 'civ130', title: '民法第 130 條', kind: '條文', proposal: false, official: LAW_SITE('B0000001', '130'),
+        text: '時效因請求而中斷者，若於請求後六個月內不起訴，視為不中斷。',
+        claude: { ok: true, note: '與全國法規資料庫開放資料（2026/12/11）文字一致', src: [LAW_SITE('B0000001', '130')] },
+        uses: [{ label: '糾紛導航｜寄出前要做的事', origin: '新增', go: 'dispute:post' }] },
+      { id: 'civ229', title: '民法第 229 條第 2 項', kind: '條文', proposal: false, official: LAW_SITE('B0000001', '229'),
+        text: '給付無確定期限者，債務人於債權人得請求給付時，經其催告而未為給付，自受催告時起，負遲延責任。其經債權人起訴而送達訴狀，或依督促程序送達支付命令，或為其他相類之行為者，與催告有同一之效力。',
+        claude: { ok: true, note: '與全國法規資料庫開放資料（2026/12/11）文字一致', src: [LAW_SITE('B0000001', '229')] },
+        uses: [{ label: '糾紛導航｜對方沒履約或失聯', origin: '新增', go: 'dispute:breach' }] },
+      { id: 'civ254', title: '民法第 254 條', kind: '條文', proposal: false, official: LAW_SITE('B0000001', '254'),
+        text: '契約當事人之一方遲延給付者，他方當事人得定相當期限催告其履行，如於期限內不履行時，得解除其契約。',
+        claude: { ok: true, note: '與全國法規資料庫開放資料（2026/12/11）文字一致', src: [LAW_SITE('B0000001', '254')] },
+        uses: [{ label: '糾紛導航｜對方沒履約或失聯', origin: '新增', go: 'dispute:breach' }] },
+      { id: 'civ491', title: '民法第 491 條第 1 項', kind: '條文', proposal: false, official: LAW_SITE('B0000001', '491'),
+        text: '如依情形，非受報酬即不為完成其工作者，視為允與報酬。',
+        claude: { ok: true, note: '與全國法規資料庫開放資料（2026/12/11）文字一致', src: [LAW_SITE('B0000001', '491')] },
+        uses: [{ label: '糾紛導航｜額外修改不加價', origin: '新增', go: 'dispute:scope' }] },
+      { id: 'civ511', title: '民法第 511 條', kind: '條文', proposal: false, official: LAW_SITE('B0000001', '511'),
+        text: '工作未完成前，定作人得隨時終止契約。但應賠償承攬人因契約終止而生之損害。',
+        claude: { ok: true, note: '與全國法規資料庫開放資料（2026/12/11）文字一致', src: [LAW_SITE('B0000001', '511')] },
+        uses: [{ label: '糾紛導航｜單方取消合作', origin: '新增', go: 'dispute:cancel' }] },
+      { id: 'civ549', title: '民法第 549 條第 1 項', kind: '條文', proposal: false, official: LAW_SITE('B0000001', '549'),
+        text: '當事人之任何一方，得隨時終止委任契約。',
+        claude: { ok: true, note: '與全國法規資料庫開放資料（2026/12/11）文字一致', src: [LAW_SITE('B0000001', '549')] },
+        uses: [{ label: '糾紛導航｜單方取消合作', origin: '新增', go: 'dispute:cancel' }] },
       { id: 'civ203', title: '民法第 203 條', kind: '條文', proposal: false, official: LAW_SITE('B0000001', '203'),
         text: '應付利息之債務，其利率未經約定，亦無法律可據者，週年利率為百分之五。',
         claude: { ok: true, note: '文字一致。範本是「約定 5%、比照法定利率」，用語已調整', src: ['https://laws.gov.taipei/law/Interpretation/Content/FE233734'] },
@@ -1807,7 +1927,10 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
           setTimeout(() => flashElement(document.getElementById(a === 'timeline' ? 'timeline-nodes-container' : 'legal-notice-draft')), 100);
         } else {
           if (a === 'copyright') setDisputeMode('unauthorized_use');
-          if (a === 'payorder') setDisputeMode('unpaid');
+          if (a === 'payorder' || a === 'post') setDisputeMode('unpaid');
+          if (a === 'scope') setDisputeMode('scope_creep');
+          if (a === 'cancel') setDisputeMode('cancelled');
+          if (a === 'breach') setDisputeMode('no_performance');
           openAndFlash('loc-dispute-' + a);
         }
       } else if (area === 'startup') {
@@ -2789,7 +2912,23 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
         showToast('已整理時間軸；判斷為作品被未經同意使用');
         return;
       }
+      const kwType = /取消合作|終止合作|終止合約|不合作了|案子取消|決定取消|不做了/.test(raw) ? 'cancelled'
+        : /款|匯|付錢|請款|催/.test(raw) ? 'unpaid'
+        : /再改|又改|多改|加改|一直改|重做|追加|改到滿意/.test(raw) ? 'scope_creep'
+        : /失聯|消失|聯絡不上|沒有交|還沒交|遲遲|已讀不回/.test(raw) ? 'no_performance' : 'unpaid';
+      if (kwType !== 'unpaid') {
+        setDisputeMode(kwType);
+        const amt = extractAmount(raw);
+        renderDisputeData({
+          label: `已解析自訂對話文字（關鍵字比對，共 ${lines.length} 則訊息）`,
+          screenshots: [], nodes,
+          notice: buildNoticeFromFacts({ dispute_type: kwType, amount: amt ? amt.replace(/,/g, '') : null })
+        });
+        showToast('已整理時間軸與通知函草稿；類型不對可以自己改');
+        return;
+      }
       setDisputeMode('unpaid');
+      disputeFacts = { dispute_type: 'unpaid', amount: (extractAmount(raw) || '').replace(/,/g, '') || null };
       const customNotice = `敬啟者：\n緣本人（下稱承攬人）與 貴方透過通訊軟體約定承攬合作專案，約定報酬總額為新臺幣 ${extractedAmount} 元整。本人已依約交付全部工作物。\n\n惟迄今 貴方仍未依民法第 505 條給付報酬，特發此函催告，請 貴方於函到後【7 日】內將前開報酬匯入本人指定帳戶，逾期未付，本人將依法聲請調解或向法院聲請核發支付命令。仍盼 貴方於期限內處理，以免訟累。`;
 
       renderDisputeData({
@@ -2804,6 +2943,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
     function resetChatDemo() {
       document.getElementById('dispute-analysis').classList.add('hidden');
       setDisputeMode('unpaid');
+      disputeFacts = { dispute_type: 'unpaid', project: '主視覺插畫 3 張', amount: 24000, agree_date: '2026/08/10', deliver_date: '2026/08/25' };
       document.getElementById('chat-file-input').value = '';
       renderDisputeData(defaultDisputeData);
       showToast('已載入範例：插畫家小晴被拖欠款項');
@@ -2864,7 +3004,7 @@ escalate：金額超過新臺幣 10 萬元、已進入訴訟、跨國或刑事�
 
     function copyNoticeDraft() {
       const text = document.getElementById('legal-notice-draft').textContent;
-      safeCopyToClipboard(text, '已複製存證信函草稿！');
+      safeCopyToClipboard(text, '已複製草稿！');
     }
 
     // ==============================================================
